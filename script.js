@@ -261,29 +261,6 @@ const PROJECTS_CONFIG = [
   },
   {
     id: 8,
-    title: 'Coca-Cola: Coke Zero — Commercial Poster',
-    subtitle: 'BEVERAGE KEY ART & PRODUCT POSTER',
-    category: 'Commercial Advertising & Product Poster',
-    software: ['ps'],
-    image: 'assets/cokezero-poster.jpg',
-    gallery: [
-      { url: 'assets/cokezero-poster.jpg', label: 'Commercial Print Poster — "The Pause That Refreshes" Coke Zero' }
-    ],
-    spec: 'Photoshop Product Composite • Commercial Key Art (300 DPI)',
-    desc: 'Refreshing commercial beverage poster for Coca-Cola Zero Sugar featuring the iconic glass contour bottle emerging from a whirlpool of splashing ice-cold cola with floating ice cubes and sliced citrus wedges. Designed in Adobe Photoshop with dramatic side rim lighting, condensation bead overlays, dynamic depth-of-field blur, and the classic slogan "The Pause That Refreshes".',
-    pipeline: [
-      'Photoshop: Bottle extraction, contour path masking, and glass surface reflection highlights.',
-      'Photoshop: Fluid liquid splash dynamics, carbonated bubbles, and suspended ice cube depth compositing.',
-      'Photoshop: Dynamic typography lockup for "Coke Zero" with red-to-black gradient vignette backdrop.'
-    ],
-    deliverables: 'Print-Ready Poster PSD (300 DPI), High-Res Social Ad Graphics, and Retail Display Key Art.'
-  },
-
-  // =========================================================================
-  // DISCIPLINE 4: EDITORIAL & DATA VISUALIZATION
-  // =========================================================================
-  {
-    id: 9,
     title: 'Vector Infographic Design & Recreations',
     subtitle: 'EDITORIAL DATA VISUALIZATION & 3D VECTOR PROCESS MODELS',
     category: 'Infographic & Data Visualization',
@@ -309,6 +286,30 @@ const PROJECTS_CONFIG = [
   // =========================================================================
   // DISCIPLINE 5: KEY ART, MATTE PAINTING & POP CULTURE POSTERS
   // =========================================================================
+
+  // =========================================================================
+  // DISCIPLINE 3: ADOBE PHOTOSHOP — KEY ART & POSTERS
+  // =========================================================================
+  {
+    id: 9,
+    title: 'Coca-Cola: Coke Zero — Commercial Poster',
+    subtitle: 'BEVERAGE KEY ART & PRODUCT POSTER',
+    category: 'Commercial Advertising & Product Poster',
+    software: ['ps'],
+    image: 'assets/cokezero-poster.jpg',
+    gallery: [
+      { url: 'assets/cokezero-poster.jpg', label: 'Commercial Print Poster — "The Pause That Refreshes" Coke Zero' }
+    ],
+    spec: 'Photoshop Product Composite • Commercial Key Art (300 DPI)',
+    desc: 'Refreshing commercial beverage poster for Coca-Cola Zero Sugar featuring the iconic glass contour bottle emerging from a whirlpool of splashing ice-cold cola with floating ice cubes and sliced citrus wedges. Designed in Adobe Photoshop with dramatic side rim lighting, condensation bead overlays, dynamic depth-of-field blur, and the classic slogan "The Pause That Refreshes".',
+    pipeline: [
+      'Photoshop: Bottle extraction, contour path masking, and glass surface reflection highlights.',
+      'Photoshop: Fluid liquid splash dynamics, carbonated bubbles, and suspended ice cube depth compositing.',
+      'Photoshop: Dynamic typography lockup for "Coke Zero" with red-to-black gradient vignette backdrop.'
+    ],
+    deliverables: 'Print-Ready Poster PSD (300 DPI), High-Res Social Ad Graphics, and Retail Display Key Art.'
+  },
+
   {
     id: 10,
     title: 'Spider-Man: Miles Morales — Movie Poster',
@@ -451,6 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initYear();
   initContactForm();
   initArtworkProtection();
+  initMasterPdfExport();
 
   // Advanced Interactive Animations
   initCustomCursor();
@@ -492,7 +494,7 @@ function initNavigation() {
       nav.classList.toggle('open', !open);
     });
 
-    nav.querySelectorAll('a').forEach(link => {
+    nav.querySelectorAll('a, button').forEach(link => {
       link.addEventListener('click', () => {
         menuBtn.setAttribute('aria-expanded', 'false');
         menuBtn.setAttribute('aria-label', 'Open navigation');
@@ -2045,3 +2047,165 @@ function initArtworkProtection() {
   });
 }
 window.initArtworkProtection = initArtworkProtection;
+
+// ==========================================================================
+// MASTER PORTFOLIO PDF EXPORT WITH PASSCODE SECURITY
+// ==========================================================================
+function initMasterPdfExport() {
+  const modal = document.getElementById('masterPdfModal');
+  const closeBtn = document.getElementById('masterPdfModalClose');
+  const form = document.getElementById('masterPdfForm');
+  const input = document.getElementById('pdfPasscodeInput');
+  const toggleBtn = document.getElementById('pdfPasscodeToggle');
+  const eyeIcon = document.getElementById('pdfEyeIcon');
+  const errorBox = document.getElementById('pdfPasscodeError');
+  const errorText = document.getElementById('pdfPasscodeErrorText');
+  const successBox = document.getElementById('pdfPasscodeSuccess');
+  const submitBtn = document.getElementById('pdfUnlockSubmitBtn');
+
+  const triggers = [
+    document.getElementById('navMasterPdfBtn'),
+    document.getElementById('openMasterPdfBtn'),
+    document.getElementById('footerMasterPdfBtn')
+  ];
+
+  function openPdfModal() {
+    if (!modal) return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (input) {
+      input.value = '';
+      setTimeout(() => input.focus(), 150);
+    }
+    if (errorBox) errorBox.style.display = 'none';
+    if (successBox) successBox.style.display = 'none';
+    if (input) input.classList.remove('shake');
+  }
+
+  function closePdfModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  triggers.forEach(btn => {
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPdfModal();
+      });
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closePdfModal);
+  }
+
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closePdfModal();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+      closePdfModal();
+    }
+  });
+
+  // Password visibility eye toggle
+  if (toggleBtn && input && eyeIcon) {
+    toggleBtn.addEventListener('click', () => {
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeIcon.textContent = '🙈';
+        toggleBtn.setAttribute('title', 'Hide passcode');
+      } else {
+        input.type = 'password';
+        eyeIcon.textContent = '👁️';
+        toggleBtn.setAttribute('title', 'Show passcode');
+      }
+    });
+  }
+
+  // Verification & download
+  function verifyAndDownload() {
+    if (!input) return;
+    const code = input.value.trim();
+
+    if (errorBox) errorBox.style.display = 'none';
+    if (successBox) successBox.style.display = 'none';
+    input.classList.remove('shake');
+
+    if (code === '113125') {
+      if (successBox) {
+        successBox.style.display = 'flex';
+      }
+      if (submitBtn) {
+        submitBtn.innerHTML = `<span>✓ Passcode Accepted! Downloading...</span>`;
+        submitBtn.disabled = true;
+      }
+
+      showSecurityToast(
+        'Passcode Verified • Creator Archive',
+        'Downloading unwatermarked 17-page Master Portfolio Lookbook PDF...'
+      );
+
+      setTimeout(() => {
+        const dlLink = document.createElement('a');
+        dlLink.href = 'assets/kamalendu-master-portfolio-unwatermarked.pdf';
+        dlLink.download = 'Kamalendu-Chanda-Master-Portfolio-Unwatermarked.pdf';
+        document.body.appendChild(dlLink);
+        dlLink.click();
+        document.body.removeChild(dlLink);
+
+        setTimeout(() => {
+          closePdfModal();
+          if (submitBtn) {
+            submitBtn.innerHTML = `<span>🔓 Unlock &amp; Download Unwatermarked PDF</span>`;
+            submitBtn.disabled = false;
+          }
+          if (successBox) successBox.style.display = 'none';
+        }, 1800);
+      }, 500);
+
+    } else {
+      if (errorBox) {
+        if (!code) {
+          if (errorText) errorText.textContent = 'Please enter the 6-digit passcode to unlock unwatermarked master file.';
+        } else {
+          if (errorText) errorText.textContent = 'Incorrect passcode. Unwatermarked master archive is restricted to creator.';
+        }
+        errorBox.style.display = 'flex';
+      }
+      input.classList.add('shake');
+      setTimeout(() => input.classList.remove('shake'), 600);
+      input.focus();
+
+      showSecurityToast(
+        'Access Denied',
+        'Incorrect passcode. Unwatermarked master archive is restricted to creator.'
+      );
+    }
+  }
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      verifyAndDownload();
+    });
+  }
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      verifyAndDownload();
+    });
+  }
+}
+window.initMasterPdfExport = initMasterPdfExport;
+

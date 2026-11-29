@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=7.0">
+  <link rel="stylesheet" href="styles.css?v=8.0">
 </head>
 <body>
   <!-- Ambient Grain Overlay -->
@@ -52,6 +52,9 @@
       <a href="#work" class="nav-link">Selected Work</a>
       <a href="#showreel" class="nav-link">Showreel</a>
       <a href="#pipeline" class="nav-link">Pipeline</a>
+      <button type="button" class="nav-pdf-btn" id="navMasterPdfBtn" title="Download Master Portfolio PDF Lookbook (Passcode Protected)">
+        <span>📥 PDF Lookbook 🔒</span>
+      </button>
       <a href="#contact" class="nav-cta">
         <span>Contact</span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -406,6 +409,7 @@
       </div>
 
       <div class="work-heading">
+        <div class="work-heading-top">
         <div>
           <h2>
             Selected <em>Works.</em>
@@ -413,6 +417,13 @@
           <p>
             Filter commercial and personal projects by creative tool:
           </p>
+        </div>
+
+          <button type="button" class="pdf-export-pill" id="openMasterPdfBtn" title="Export Master Portfolio Lookbook as High-Resolution PDF">
+            <span class="pill-icon">📥</span>
+            <span class="pill-title">Export All Works (PDF)</span>
+            <span class="pill-badge">🔒 17 Slides</span>
+          </button>
         </div>
 
         <!-- Filter Buttons Bar -->
@@ -1148,6 +1159,9 @@
     </a>
     <span class="footer-note">AFTER EFFECTS &bull; PREMIERE PRO &bull; PHOTOSHOP &bull; ILLUSTRATOR &bull; AI <b>✳</b></span>
     <span class="footer-copy">&copy; <span id="year">2026</span> KAMALENDU. ALL RIGHTS RESERVED.</span>
+    <button type="button" class="footer-pdf-btn" id="footerMasterPdfBtn" title="Export Master Portfolio PDF Lookbook">
+      <span>📥 Master Lookbook PDF (Unwatermarked) 🔒</span>
+    </button>
     <a class="back-top" href="#home">TOP ↑</a>
   </footer>
 
@@ -1158,6 +1172,92 @@
       
       <div class="modal-body" id="modalContent">
         <!-- Content will be injected dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTER PDF EXPORT SECURITY MODAL -->
+  <div class="modal-backdrop pdf-export-backdrop" id="masterPdfModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog pdf-export-dialog">
+      <button class="modal-close" id="masterPdfModalClose" aria-label="Close export dialog">&times;</button>
+      
+      <div class="pdf-export-content">
+        <div class="pdf-export-header">
+          <div class="pdf-export-icon-wrap">
+            <span class="pdf-shield-icon">🛡️</span>
+            <span class="pdf-file-icon">📄</span>
+          </div>
+          <div class="pdf-badge-tag">AUTHENTIC CREATOR ARCHIVE • 17 PAGES</div>
+          <h3 class="pdf-modal-title">Download Master Portfolio Lookbook</h3>
+          <p class="pdf-modal-subtitle">
+            Official 16:9 presentation PDF compiling all 15 commercial motion reels, vector brand identities, packaging suites, and theatrical key art composites in high resolution.
+          </p>
+        </div>
+
+        <div class="pdf-export-body">
+          <!-- Security Passcode Form -->
+          <div class="pdf-passcode-box">
+            <div class="pdf-passcode-header">
+              <label for="pdfPasscodeInput" class="pdf-passcode-label">
+                <span class="lock-icon">🔒</span>
+                <span>Enter Creator Passcode for Unwatermarked Master PDF:</span>
+              </label>
+              <span class="pdf-auth-note">Passcode Protected</span>
+            </div>
+
+            <form id="masterPdfForm" class="pdf-passcode-form" onsubmit="return false;">
+              <div class="pdf-input-wrap">
+                <input 
+                  type="password" 
+                  id="pdfPasscodeInput" 
+                  class="pdf-passcode-input" 
+                  placeholder="Enter 6-digit passcode..." 
+                  autocomplete="off"
+                  maxlength="20"
+                >
+                <button type="button" class="pdf-eye-btn" id="pdfPasscodeToggle" title="Toggle password visibility">
+                  <span id="pdfEyeIcon">👁️</span>
+                </button>
+              </div>
+              
+              <button type="submit" class="button button-lime pdf-unlock-btn" id="pdfUnlockSubmitBtn">
+                <span>🔓 Unlock &amp; Download Unwatermarked PDF</span>
+              </button>
+            </form>
+
+            <!-- Error message container -->
+            <div class="pdf-passcode-error" id="pdfPasscodeError" style="display: none;">
+              <span class="error-icon">⚠️</span>
+              <span class="error-text" id="pdfPasscodeErrorText">Incorrect passcode. Unwatermarked master archive is restricted to creator.</span>
+            </div>
+
+            <!-- Success message container -->
+            <div class="pdf-passcode-success" id="pdfPasscodeSuccess" style="display: none;">
+              <span class="success-icon">✓</span>
+              <span class="success-text">Passcode verified! Downloading unwatermarked high-resolution PDF lookbook...</span>
+            </div>
+          </div>
+
+          <!-- Public Preview Option -->
+          <div class="pdf-preview-fallback">
+            <div class="pdf-fallback-divider">
+              <span>OR PUBLIC VISITOR ACCESS</span>
+            </div>
+            <div class="pdf-fallback-action">
+              <div class="fallback-info">
+                <strong>Looking for client evaluation or public reference?</strong>
+                <p>Download the watermarked preview PDF lookbook (no passcode required).</p>
+              </div>
+              <a href="assets/kamalendu-portfolio-watermarked-preview.pdf" download="Kamalendu-Chanda-Portfolio-Preview.pdf" class="button button-glass button-sm pdf-preview-dl-btn" id="pdfPreviewDlBtn">
+                <span>Preview PDF (Watermarked © KC_Din) ↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdf-export-footer">
+          <span>Author: Kamalendu Chanda (KC_Din) • Contact: kamalenduwork70@gmail.com</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1220,6 +1320,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=7.0"></script>
+  <script src="script.js?v=8.0"></script>
 </body>
 </html>
