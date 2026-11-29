@@ -2152,7 +2152,7 @@ function initMasterPdfExport() {
 
       showSecurityToast(
         'Passcode Verified • Creator Archive',
-        'Downloading unwatermarked 17-page Master Portfolio Lookbook PDF...'
+        'Downloading unwatermarked 30-page Interactive Master Portfolio Lookbook PDF...'
       );
 
       setTimeout(() => {
