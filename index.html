@@ -1,376 +1,967 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050a07">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <title>Kamalendu Chanda • Motion Designer, Video Editor &amp; Brand Identity</title>
-  <meta name="description" content="Portfolio of Kamalendu Chanda (KC_Din) — Motion Designer, Video Editor &amp; Brand Designer specializing in After Effects, Premiere Pro, Photoshop, Illustrator, and Generative AI.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060b09">
+  <meta name="description" content="Kamalendu — Motion Designer, Video Editor & Visual Artist. After Effects, Premiere Pro, Photoshop, Illustrator, and Generative AI.">
+  <title>Kamalendu — Motion Designer &amp; Video Editor</title>
 
-  <link rel="stylesheet" href="src/styles/tokens.css">
-  <link rel="stylesheet" href="src/styles/layout.css">
-  <link rel="stylesheet" href="src/styles/components.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://esm.sh/three@0.170.0",
-        "gsap": "https://esm.sh/gsap@3.12.5",
-        "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-        "lottie-web": "https://esm.sh/lottie-web@5.12.2"
-      }
-    }
-  </script>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=10.0">
 </head>
 <body>
+  <!-- Ambient Grain Overlay -->
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- SUBTLE 3D SCROLL-REACTIVE EXHIBITION DEPTH (USES ONLY KAMALENDU'S ARTWORKS) -->
-  <canvas id="worldCanvas" class="world-3d-canvas" aria-hidden="true"></canvas>
-
-  <!-- Floating Capsule Navbar -->
-  <header class="site-header" id="siteHeader">
-    <div class="nav-capsule">
-      <div class="nav-left">
-        <a href="#home" class="nav-brand" aria-label="Kamalendu Chanda Home">
-          <span class="brand-monogram">K.</span>
-          <span class="brand-name">KAMALENDU</span>
-        </a>
-        <div class="nav-availability">
-          <span class="pulse-dot-green"></span>
-          <span>Available for Work</span>
-        </div>
+  <!-- Header / Navigation -->
+  <header class="topbar" id="topbar">
+    <a class="wordmark" href="#home" aria-label="Kamalendu Home">
+      <span class="mark">K<span>.</span></span>
+      <div class="wordmark-group">
+        <span class="wordmark-name">KAMALENDU</span>
+        <span class="wordmark-sub">MOTION &bull; EDIT &bull; VISUALS</span>
       </div>
+    </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#work" class="nav-link">Works <span class="nav-pill-count">16</span></a>
-        <a href="#showreel" class="nav-link">Showreel</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#credentials" class="nav-link">Experience</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="btn-nav-pdf" data-open-pdf-modal title="Download Master PDF Lookbook (Passcode Protected)">
-          <img src="public/assets/icons/lock.svg" alt="" class="icon-svg" style="width:13px;height:13px;filter:invert(86%) sepia(42%) saturate(900%) hue-rotate(24deg);">
-          <span>PDF Lookbook</span>
-        </button>
-        <a href="#contact" class="btn-nav-cta">
-          <span>Let's Talk</span>
-          <img src="public/assets/icons/arrow-right.svg" alt="" class="icon-svg" style="width:14px;height:14px;">
-        </a>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+    <!-- Social Links (Desktop Header) -->
+    <div class="header-socials">
+      <a href="https://www.youtube.com/@kc__din70" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="YouTube: @kc__din70" id="headerYtLink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/kc.din?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Instagram" id="headerInstaLink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/kamalendu-chanda-324703339" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn" id="headerLinkedinLink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+      </a>
     </div>
+
+    <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#software" class="nav-link">Skills &amp; Software</a>
+      <a href="#work" class="nav-link">Selected Work</a>
+      <a href="#showreel" class="nav-link">Showreel</a>
+      <a href="#pipeline" class="nav-link">Pipeline</a>
+      <button type="button" class="nav-pdf-btn" id="navMasterPdfBtn" title="Download Master Portfolio PDF Lookbook (Passcode Protected)">
+        <span>📥 PDF Lookbook 🔒</span>
+      </button>
+      <a href="#contact" class="nav-cta">
+        <span>Contact</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
-    <a href="#work" class="mobile-drawer-link"><span>Selected Works</span><span class="nav-pill-count">16</span></a>
-    <a href="#showreel" class="mobile-drawer-link"><span>4K Showreel</span><span>→</span></a>
-    <a href="#about" class="mobile-drawer-link"><span>About Me</span><span>→</span></a>
-    <a href="#credentials" class="mobile-drawer-link"><span>MoreTasks Internship</span><span>→</span></a>
-    <a href="#contact" class="mobile-drawer-link"><span>Contact</span><span>→</span></a>
-    <button type="button" class="btn btn-lime" style="margin-top:14px;" data-open-pdf-modal>
-      <img src="public/assets/icons/lock.svg" alt="" class="icon-svg">
-      <span>Download Master PDF (113125)</span>
-    </button>
-  </div>
-
-  <main class="spatial-main">
-    <!-- =======================================================================
-         SECTION 1: CALM ATMOSPHERIC 3D HERO (100% KAMALENDU CHANDA)
-         ======================================================================= -->
+  <main>
+    <!-- HERO SECTION (Safe non-overlapping flex layout) -->
     <section class="hero" id="home">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img src="public/assets/images/backgrounds/hero-valley.webp" alt="" class="depth-layer layer-valley" data-depth="0.12">
-        <img src="public/assets/images/backgrounds/mountains.webp" alt="" class="depth-layer layer-mountains" data-depth="0.22">
-        <img src="public/assets/images/backgrounds/forest-hills.webp" alt="" class="depth-layer layer-hills" data-depth="0.34">
-        <img src="public/assets/images/backgrounds/mist.webp" alt="" class="depth-layer layer-mist" data-depth="0.45">
-        <img src="public/assets/images/backgrounds/forest-edge.webp" alt="" class="depth-layer layer-edge" data-depth="0.56">
-        <img src="public/assets/images/backgrounds/fireflies.webp" alt="" class="depth-layer layer-fireflies" data-depth="0.68">
-        <div class="hero-vignette"></div>
-      </div>
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      
+      <!-- Atmospheric Parallax Plates (Zero seams, zero lines - Pure Cinematic Depth) -->
+      <div class="depth-layer depth-mountains" data-depth=".12" aria-hidden="true"></div>
+      <div class="depth-layer depth-forest" data-depth=".24" aria-hidden="true"></div>
+      <div class="depth-layer depth-mist" data-depth=".34" aria-hidden="true"></div>
+      
+      <!-- Interactive Hero Motion Canvas (Living Bokeh, Fireflies & Continuous Fog Motes) -->
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
 
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="hero-kicker-pill">
-              <span class="pulse-dot-green"></span>
-              <span>KAMALENDU CHANDA (KC_DIN) &bull; MOTION &amp; VIDEO PORTFOLIO</span>
-            </div>
-
-            <h1 class="hero-title">
-              Visual Rhythm.
-              <span class="italic-accent">Cinematic Motion.</span>
-            </h1>
-
-            <p class="hero-desc">
-              Motion Designer, Video Editor &amp; Visual Artist crafting high-impact 3D product reels, rhythm-synced commercial edits, vector brand identities, and theatrical key art.
-            </p>
-
-            <div class="hero-skills-row" aria-label="Software Stack">
-              <button type="button" class="skill-chip" data-jump-filter="ae">
-                <span class="skill-chip-badge" style="background:var(--ae-color)">Ae</span>
-                <span>After Effects</span>
-              </button>
-              <button type="button" class="skill-chip" data-jump-filter="pr">
-                <span class="skill-chip-badge" style="background:var(--pr-color)">Pr</span>
-                <span>Premiere Pro</span>
-              </button>
-              <button type="button" class="skill-chip" data-jump-filter="ps">
-                <span class="skill-chip-badge" style="background:var(--ps-color)">Ps</span>
-                <span>Photoshop</span>
-              </button>
-              <button type="button" class="skill-chip" data-jump-filter="ai">
-                <span class="skill-chip-badge" style="background:var(--ai-color)">Ai</span>
-                <span>Illustrator</span>
-              </button>
-              <button type="button" class="skill-chip" data-jump-filter="genai">
-                <span class="skill-chip-badge" style="background:var(--genai-color)">AI</span>
-                <span>Generative AI</span>
-              </button>
-            </div>
-
-            <div class="hero-cta-row">
-              <a href="#work" class="btn btn-lime">
-                <span>Explore 16 Works</span>
-                <img src="public/assets/icons/arrow-down.svg" alt="" class="icon-svg">
-              </a>
-              <a href="#showreel" class="btn btn-glass">
-                <img src="public/assets/icons/play.svg" alt="" class="icon-svg" style="filter:invert(1)">
-                <span>Watch Showreel</span>
-              </a>
-            </div>
-
-            <div class="hero-metrics-strip">
-              <div>
-                <div class="metric-val">16+</div>
-                <div class="metric-lbl">Original Works</div>
-              </div>
-              <div>
-                <div class="metric-val">4K 60FPS</div>
-                <div class="metric-lbl">Commercial Reels</div>
-              </div>
-              <div>
-                <div class="metric-val">MoreTasks</div>
-                <div class="metric-lbl">Agency Verified</div>
-              </div>
-            </div>
+      <!-- Main Hero Content -->
+      <div class="hero-center-box">
+        <div class="hero-copy">
+          <div class="eyebrow-badge">
+            <span class="live-dot"></span>
+            <span>KAMALENDU &bull; MOTION &amp; VIDEO PORTFOLIO</span>
           </div>
 
-          <div class="hero-visual-stage">
-            <div class="portrait-frame" id="heroPortraitFrame">
-              <div class="portrait-orbit-ring"></div>
-              <img src="public/assets/images/illustrations/kamalendu-portrait.webp" alt="Kamalendu Chanda — Motion Designer & Video Editor" class="hero-portrait-img">
-            </div>
-          </div>
-        </div>
+          <h1 class="hero-title">
+            Visual Rhythm.<br>
+            <em>Cinematic Motion.</em>
+          </h1>
 
-        <div class="hero-bottom-bar">
-          <div class="hero-scroll-hint">
-            <div class="lottie-mini-wrap" id="heroScrollLottie" style="filter:invert(86%) sepia(42%) saturate(900%) hue-rotate(24deg);"></div>
-            <span>Scroll to Explore Portfolio</span>
-          </div>
-          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--mint);">
-            AE &bull; PR &bull; PS &bull; AI &bull; GENERATIVE AI
-          </div>
-        </div>
-      </div>
-    </section>
+          <p class="hero-intro">
+            Motion Designer &amp; Video Editor crafting dynamic motion graphics, rhythm-based video cuts, and evocative visuals.
+          </p>
 
-    <!-- Discipline Marquee -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item">Motion Graphics</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">3D Product Animation</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">Commercial Video Editing</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">Brand Identity &amp; Logos</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">Packaging Design</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">Theatrical Key Art</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">Matte Painting</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">Motion Graphics</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">3D Product Animation</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">Commercial Video Editing</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">Brand Identity &amp; Logos</span><span class="marquee-star">✦</span>
-        <span class="marquee-item">Packaging Design</span><span class="marquee-star">✦</span>
-      </div>
-    </div>
-
-    <!-- =======================================================================
-         SECTION 2: SELECTED WORKS (VIDEO RECOMMENDED FIRST + SLIDER & GRID)
-         ======================================================================= -->
-    <section class="section-pad section-backdrop-tint" id="work">
-      <div class="container">
-        <div class="works-header-row">
-          <div>
-            <div class="section-eyebrow">01 / PRODUCTION ARCHIVE &bull; VIDEO RECOMMENDED FIRST</div>
-            <h2 class="section-heading">Selected <em>Works.</em></h2>
-            <p class="section-lead">Browse commercial 3D motion reels first, pure Adobe Illustrator brand systems, packaging suites, and Adobe Photoshop key art. Scroll sideways or switch to organized discipline grids.</p>
-          </div>
-          <button type="button" class="btn btn-outline" data-open-pdf-modal>
-            <img src="public/assets/icons/lock.svg" alt="" class="icon-svg" style="filter:invert(86%) sepia(42%) saturate(900%) hue-rotate(24deg);">
-            <span>Export Interactive Lookbook PDF</span>
-          </button>
-        </div>
-
-        <div class="works-controls-bar">
-          <div class="filter-pills-row" role="tablist" aria-label="Filter projects by software">
-            <button type="button" class="filter-btn active" data-filter="all">
-              <span>All Works</span><span class="filter-count" data-count-for="all">16</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="ae">
-              <span class="filter-tag-badge" style="background:var(--ae-color)">Ae</span>
-              <span>After Effects</span><span class="filter-count" data-count-for="ae">2</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="pr">
-              <span class="filter-tag-badge" style="background:var(--pr-color)">Pr</span>
-              <span>Premiere Pro</span><span class="filter-count" data-count-for="pr">1</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="ps">
-              <span class="filter-tag-badge" style="background:var(--ps-color)">Ps</span>
-              <span>Photoshop</span><span class="filter-count" data-count-for="ps">11</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="ai">
-              <span class="filter-tag-badge" style="background:var(--ai-color)">Ai</span>
-              <span>Illustrator</span><span class="filter-count" data-count-for="ai">8</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="genai">
-              <span class="filter-tag-badge" style="background:var(--genai-color)">AI</span>
-              <span>Generative AI</span><span class="filter-count" data-count-for="genai">4</span>
-            </button>
-          </div>
-
-          <div class="view-mode-toggle" aria-label="Toggle layout view">
-            <button type="button" class="view-mode-btn active" data-mode="slider">
-              <span>↔ Sidewise Slider</span>
-            </button>
-            <button type="button" class="view-mode-btn" data-mode="grid">
-              <img src="public/assets/icons/grid-2x2.svg" alt="" class="icon-svg" style="width:12px;height:12px;filter:invert(1)">
-              <span>Organized Grid</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="slider-nav-bar" id="sliderNavBar">
-          <div class="slider-counter-group">
-            <span class="slider-index-readout" id="sliderReadout">01 / 16</span>
-            <div class="slider-progress-track">
-              <div class="slider-progress-fill" id="sliderProgressFill"></div>
-            </div>
-            <span class="slider-hint-pill" id="sliderHintPill">Scroll Wheel or Drag to Slide Sideways</span>
-          </div>
-          <div class="slider-actions-group">
-            <button type="button" class="btn btn-glass btn-sm" id="sliderPrevBtn" aria-label="Previous project slide">← Prev</button>
-            <button type="button" class="btn btn-glass btn-sm" id="sliderNextBtn" aria-label="Next project slide">Next →</button>
-          </div>
-        </div>
-
-        <div class="works-stage mode-slider" id="worksStage"></div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         SECTION 3: DUAL 4K SHOWREEL PLAYER
-         ======================================================================= -->
-    <section class="section-pad" id="showreel">
-      <div class="container">
-        <div class="section-eyebrow">02 / COMMERCIAL VIDEO SHOWCASE &bull; 4K 60FPS</div>
-        <h2 class="section-heading">Cinema <em>Showreel.</em></h2>
-        <p class="section-lead">Switch between commercial 3D product animation reels and kinetic typography cuts.</p>
-
-        <div class="showreel-box">
-          <div class="reel-toolbar">
-            <div class="reel-tabs">
-              <button type="button" class="reel-tab-btn active" data-videoid="s3BlFzT4MIk" data-title="Unimate & Balance — 3D Product Motion Reel • by KC_Din" data-url="https://youtube.com/shorts/s3BlFzT4MIk?feature=share">
-                <img src="public/assets/icons/play.svg" alt="" class="icon-svg" style="width:14px;height:14px;">
-                <span>01 &bull; Unimate 3D Product Reel</span>
-              </button>
-              <button type="button" class="reel-tab-btn" data-videoid="UhjRv-46pgg" data-title="ChatGPT — Motion Graphic & Kinetic Typography • by KC_Din" data-url="https://youtu.be/UhjRv-46pgg">
-                <img src="public/assets/icons/film.svg" alt="" class="icon-svg" style="width:14px;height:14px;filter:invert(1)">
-                <span>02 &bull; ChatGPT Motion Graphic</span>
-              </button>
-            </div>
-
-            <a href="https://youtube.com/shorts/s3BlFzT4MIk?feature=share" target="_blank" rel="noopener noreferrer" id="showreelWatchLink" class="btn btn-glass btn-sm">
-              <span>Watch on YouTube</span>
-              <img src="public/assets/icons/external-link.svg" alt="" class="icon-svg" style="width:13px;height:13px;filter:invert(1)">
+          <!-- Core Skills / Software Pills -->
+          <div class="hero-software-pills" aria-label="Primary Software & Skills">
+            <a href="#software" class="soft-pill pill-ae" title="Adobe After Effects">
+              <span class="soft-tag">Ae</span> After Effects
+            </a>
+            <a href="#software" class="soft-pill pill-pr" title="Adobe Premiere Pro">
+              <span class="soft-tag">Pr</span> Premiere Pro
+            </a>
+            <a href="#software" class="soft-pill pill-ps" title="Adobe Photoshop">
+              <span class="soft-tag">Ps</span> Photoshop
+            </a>
+            <a href="#software" class="soft-pill pill-ai" title="Adobe Illustrator">
+              <span class="soft-tag">Ai</span> Illustrator
+            </a>
+            <a href="#software" class="soft-pill pill-genai" title="Generative AI &amp; Visual Synthesis">
+              <span class="soft-tag">AI</span> Generative AI
             </a>
           </div>
 
-          <div class="reel-frame-wrap">
-            <iframe id="showreelIframe" src="https://www.youtube.com/embed/s3BlFzT4MIk?rel=0" title="Kamalendu Chanda Motion Showreel" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+          <!-- Hero Action Buttons (Guaranteed Clean Spacing) -->
+          <div class="hero-actions">
+            <a class="button button-lime" href="#work">
+              <span>View Projects</span>
+              <span class="btn-icon">↘</span>
+            </a>
+            <a class="button button-glass" href="#showreel">
+              <span class="play-icon">▶</span>
+              <span>Watch Showreel</span>
+            </a>
+            <a class="text-link" href="#contact">
+              Let’s connect <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Illustrated Portrait of Kamalendu -->
+        <div class="portrait-wrap">
+          <div class="portrait-glow"></div>
+          <div class="portrait-hand-aura" aria-hidden="true"></div>
+          <img class="portrait" src="assets/kamalendu-portrait.png" alt="Portrait of Kamalendu, motion designer and visual artist">
+        </div>
+      </div>
+
+      <!-- Safe Non-overlapping Hero Footer Bar -->
+      <div class="hero-bottom-bar">
+        <span class="hero-scroll-hint">SCROLL TO EXPLORE</span>
+        <span class="hero-line"></span>
+        <span class="hero-software-summary">AE &bull; PR &bull; PS &bull; AI &bull; GENERATIVE AI</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE TICKER -->
+    <div class="ticker" aria-label="Creative Disciplines">
+      <div class="ticker-track">
+        <span>MOTION DESIGN</span><b>✳</b>
+        <span>VIDEO EDITING</span><b>✳</b>
+        <span>AFTER EFFECTS</span><b>✳</b>
+        <span>PREMIERE PRO</span><b>✳</b>
+        <span>PHOTOSHOP</span><b>✳</b>
+        <span>ILLUSTRATOR</span><b>✳</b>
+        <span>GENERATIVE AI</span><b>✳</b>
+        <span>KINETIC TYPOGRAPHY</span><b>✳</b>
+        <span>MOTION DESIGN</span><b>✳</b>
+        <span>VIDEO EDITING</span><b>✳</b>
+        <span>AFTER EFFECTS</span><b>✳</b>
+        <span>PREMIERE PRO</span><b>✳</b>
+        <span>PHOTOSHOP</span><b>✳</b>
+        <span>ILLUSTRATOR</span><b>✳</b>
+        <span>GENERATIVE AI</span><b>✳</b>
+      </div>
+    </div>
+
+    <!-- ABOUT SECTION (Clean, direct, no overlapping sticker) -->
+    <section class="about section-pad" id="about">
+      <div class="section-kicker">
+        <span>01 / ABOUT</span>
+        <span class="kicker-rule"></span>
+        <span>THE CREATIVE FOCUS</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-heading">
+          <h2>
+            Precision in every<br>
+            <em>keyframe.</em>
+          </h2>
+        </div>
+
+        <div class="about-copy">
+          <p class="lead">
+            I turn ideas into fluid motion, rhythm-driven video cuts, and striking visual artwork.
+          </p>
+          <p>
+            Whether assembling pacing in <strong>Premiere Pro</strong>, animating kinetic typography and VFX in <strong>After Effects</strong>, painting digital environments in <strong>Photoshop</strong>, crafting crisp vectors in <strong>Illustrator</strong>, or leveraging <strong>Generative AI</strong> for rapid concept synthesis — my focus is clean execution and visual impact.
+          </p>
+
+          <div class="about-buttons">
+            <a href="#software" class="under-link">View Skills &amp; Tools <span>→</span></a>
+            <a href="#work" class="under-link">Browse Selected Work <span>↓</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="about-stats">
+        <div class="stat-card">
+          <strong>3<span>M</span></strong>
+          <small>INDUSTRY EXPERIENCE</small>
+          <span class="stat-desc">MoreTasks Design Team</span>
+        </div>
+        <div class="stat-card">
+          <strong>10</strong>
+          <small>COMMERCIAL WORKS</small>
+          <span class="stat-desc">Motion, Brand &amp; Poster Art</span>
+        </div>
+        <div class="stat-card">
+          <strong>100<span>%</span></strong>
+          <small>CUSTOM EXECUTION</small>
+          <span class="stat-desc">Frame-by-frame precision</span>
+        </div>
+        <div class="stat-card">
+          <strong>4K<span>60</span></strong>
+          <small>RENDER QUALITY</small>
+          <span class="stat-desc">Crisp broadcast masters</span>
+        </div>
+      </div>
+
+      <!-- Compact Yet Noticeable Industry Experience Banner -->
+      <div class="exp-banner" id="experience">
+        <div class="exp-banner-left">
+          <div class="exp-banner-badge">
+            <span class="live-dot"></span>
+            <span>VERIFIED INDUSTRY INTERNSHIP</span>
+          </div>
+          <div class="exp-banner-main">
+            <div class="exp-brand-tag">
+              <span class="exp-brand-text">Moretasks</span>
+            </div>
+            <div class="exp-banner-title-group">
+              <h4 class="exp-banner-title">Graphic Design &bull; Intern</h4>
+              <p class="exp-banner-sub">
+                <a href="https://www.moretasks.com/" target="_blank" rel="noopener noreferrer" class="exp-sub-link">MoreTasks Business Solution Pvt. Ltd. ↗</a>
+                <span class="exp-dot">&bull;</span>
+                <span class="exp-dates">Dec 2024 &ndash; Feb 2025 (3 Months)</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-banner-right">
+          <!-- Compact Certificate Mini-Trigger -->
+          <div class="exp-cert-mini" id="certPreviewTrigger" role="button" tabindex="0" title="Click to view official certificate in 100% zoom viewer">
+            <img src="assets/moretasks-certificate.jpg" alt="MoreTasks Internship Certificate" class="cert-mini-img">
+            <div class="cert-mini-badge">✓ Certified</div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;">
-            <strong id="showreelTitle" style="font-size:0.95rem;color:var(--text-primary);">Unimate &amp; Balance — 3D Product Motion Reel &bull; by KC_Din</strong>
-            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--lime);">AFTER EFFECTS &bull; PREMIERE PRO &bull; 4K 60FPS</span>
+          <div class="exp-banner-actions">
+            <button type="button" class="button button-lime button-sm" id="viewCertificateBtn" title="Inspect official internship certificate">
+              <span>🔍 View Certificate</span>
+              <span class="btn-icon">↗</span>
+            </button>
+            <a href="assets/moretasks-internship-certificate.pdf" target="_blank" class="button button-glass button-sm" download="Kamalendu-Chanda-MoreTasks-Certificate.pdf" title="Download official PDF">
+              <span>PDF ↓</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =======================================================================
-         SECTION 4: ABOUT & MORETASKS VERIFIED INTERNSHIP CREDENTIAL
-         ======================================================================= -->
-    <section class="section-pad section-backdrop-tint" id="about">
-      <div class="container">
-        <div class="section-eyebrow">03 / PROFILE &amp; AGENCY CREDENTIALS</div>
-        <h2 class="section-heading">Artistry Meets <em>Precision.</em></h2>
+    <!-- SOFTWARE & SKILLS SECTION (Only user tools + AI, no extra cards) -->
+    <section class="software section-pad" id="software">
+      <div class="section-kicker">
+        <span>02 / SKILLS &amp; SOFTWARE</span>
+        <span class="kicker-rule"></span>
+        <span>CREATIVE SUITE</span>
+      </div>
 
-        <div class="about-bento">
-          <div class="bento-card">
-            <div style="display:flex;align-items:center;gap:16px;">
-              <img src="public/assets/images/illustrations/kamalendu-portrait.webp" alt="Kamalendu Chanda Portrait" style="width:76px;height:76px;border-radius:16px;object-fit:cover;object-position:top center;border:1px solid var(--lime);background:#0c1911;flex-shrink:0;">
-              <div>
-                <h3 style="font-size:1.3rem;font-weight:700;">Kamalendu Chanda (KC_Din)</h3>
-                <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--mint);">Motion Designer &bull; Video Editor &bull; Brand Designer</span>
-              </div>
+      <div class="software-header">
+        <div>
+          <h2>
+            Software &amp; <em>Skills.</em>
+          </h2>
+          <p class="section-sub">
+            Mastered tools applied across motion graphics, video post-production, digital art, vector identity, and AI concepting.
+          </p>
+        </div>
+      </div>
+
+      <!-- Clean 5-card grid for Kamalendu's skills -->
+      <div class="software-grid" id="softwareGrid">
+        <!-- 1. AFTER EFFECTS -->
+        <article class="soft-card card-ae" data-software="ae">
+          <div class="soft-card-top">
+            <div class="soft-icon ae-icon">
+              <span>Ae</span>
             </div>
+            <span class="soft-version">MOTION &bull; VFX</span>
+          </div>
+          <h3 class="soft-title">After Effects</h3>
+          <p class="soft-desc">
+            Kinetic typography, 2.5D multiplane parallax, VFX compositing, logo animation, speed ramps, and motion tracking.
+          </p>
+          <div class="soft-skills-list">
+            <span class="skill-tag">Kinetic Typography</span>
+            <span class="skill-tag">2.5D Parallax</span>
+            <span class="skill-tag">VFX Compositing</span>
+            <span class="skill-tag">Motion Tracking</span>
+          </div>
+          <div class="soft-card-footer">
+            <button class="filter-trigger" data-filter="ae">Filter Ae Projects <span>→</span></button>
+          </div>
+        </article>
 
-            <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.7;">
-              Working from India with clients worldwide, my craft centers on <strong>visual rhythm</strong> — syncing 3D product animation, editorial pacing, vector brand identity, and lighting into cohesive visual storytelling.
-            </p>
+        <!-- 2. PREMIERE PRO -->
+        <article class="soft-card card-pr" data-software="pr">
+          <div class="soft-card-top">
+            <div class="soft-icon pr-icon">
+              <span>Pr</span>
+            </div>
+            <span class="soft-version">EDIT &bull; COLOR</span>
+          </div>
+          <h3 class="soft-title">Premiere Pro</h3>
+          <p class="soft-desc">
+            Narrative pacing, rhythmic music-synced cuts, Lumetri color grading, dialogue clarity, and commercial showreels.
+          </p>
+          <div class="soft-skills-list">
+            <span class="skill-tag">Rhythmic Cuts</span>
+            <span class="skill-tag">Lumetri Color</span>
+            <span class="skill-tag">Audio Mastering</span>
+            <span class="skill-tag">Commercial Reels</span>
+          </div>
+          <div class="soft-card-footer">
+            <button class="filter-trigger" data-filter="pr">Filter Pr Projects <span>→</span></button>
+          </div>
+        </article>
 
-            <div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:var(--radius-md);background:rgba(5,10,7,0.68);border:1px solid var(--border-subtle);">
-              <strong style="font-family:var(--font-mono);font-size:0.72rem;color:var(--lime);letter-spacing:0.08em;text-transform:uppercase;">Production Pipeline &amp; Capabilities</strong>
-              <p style="font-size:0.86rem;color:var(--text-secondary);line-height:1.6;">
-                &bull; <strong>Motion &amp; Video:</strong> 3D sachet/product animation, kinetic typography &amp; beat-synced edits.<br>
-                &bull; <strong>Identity &amp; Print:</strong> Pure Bezier vector logos, infographics &amp; retail packaging suites.<br>
-                &bull; <strong>Key Art &amp; Compositing:</strong> Theatrical movie posters, sports tributes &amp; matte painting.
-              </p>
+        <!-- 3. PHOTOSHOP -->
+        <article class="soft-card card-ps" data-software="ps">
+          <div class="soft-card-top">
+            <div class="soft-icon ps-icon">
+              <span>Ps</span>
+            </div>
+            <span class="soft-version">MATTE &bull; COMPOSITE</span>
+          </div>
+          <h3 class="soft-title">Photoshop</h3>
+          <p class="soft-desc">
+            Digital matte painting, photo manipulation, high-res poster art, lighting adjustments, and visual texture craft.
+          </p>
+          <div class="soft-skills-list">
+            <span class="skill-tag">Matte Painting</span>
+            <span class="skill-tag">Photo Manipulation</span>
+            <span class="skill-tag">Key Art &amp; Posters</span>
+            <span class="skill-tag">Texture Blending</span>
+          </div>
+          <div class="soft-card-footer">
+            <button class="filter-trigger" data-filter="ps">Filter Ps Projects <span>→</span></button>
+          </div>
+        </article>
+
+        <!-- 4. ILLUSTRATOR -->
+        <article class="soft-card card-ai" data-software="ai">
+          <div class="soft-card-top">
+            <div class="soft-icon ai-icon">
+              <span>Ai</span>
+            </div>
+            <span class="soft-version">VECTOR &bull; IDENTITY</span>
+          </div>
+          <h3 class="soft-title">Illustrator</h3>
+          <p class="soft-desc">
+            Precision vector graphics, brand logos, custom typography, iconography, and layered assets prepared for motion.
+          </p>
+          <div class="soft-skills-list">
+            <span class="skill-tag">Vector Illustration</span>
+            <span class="skill-tag">Brand Identity</span>
+            <span class="skill-tag">Motion Assets</span>
+            <span class="skill-tag">Typography</span>
+          </div>
+          <div class="soft-card-footer">
+            <button class="filter-trigger" data-filter="ai">Filter Ai Projects <span>→</span></button>
+          </div>
+        </article>
+
+        <!-- 5. GENERATIVE AI -->
+        <article class="soft-card card-genai" data-software="genai">
+          <div class="soft-card-top">
+            <div class="soft-icon genai-icon">
+              <span>AI</span>
+            </div>
+            <span class="soft-version">SYNTHESIS &bull; CONCEPT</span>
+          </div>
+          <h3 class="soft-title">Generative AI</h3>
+          <p class="soft-desc">
+            Creative visual synthesis, neural resolution enhancement, prompt-driven art direction, and rapid conceptual storyboarding.
+          </p>
+          <div class="soft-skills-list">
+            <span class="skill-tag">Concept Ideation</span>
+            <span class="skill-tag">Prompt Design</span>
+            <span class="skill-tag">Visual Synthesis</span>
+            <span class="skill-tag">Neural Upscaling</span>
+          </div>
+          <div class="soft-card-footer">
+            <button class="filter-trigger" data-filter="genai">Filter AI Projects <span>→</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SELECTED WORKS WITH SOFTWARE FILTERING -->
+    <section class="work section-pad" id="work">
+      <div class="section-kicker">
+        <span>03 / PORTFOLIO</span>
+        <span class="kicker-rule"></span>
+        <span>FILTER BY SKILL</span>
+      </div>
+
+      <div class="work-heading">
+        <div class="work-heading-top">
+        <div>
+          <h2>
+            Selected <em>Works.</em>
+          </h2>
+          <p>
+            Filter commercial and personal projects by creative tool:
+          </p>
+        </div>
+
+          <button type="button" class="pdf-export-pill" id="openMasterPdfBtn" title="Export Master Portfolio Lookbook as High-Resolution PDF">
+            <span class="pill-icon">📥</span>
+            <span class="pill-title">Export All Works (PDF)</span>
+            <span class="pill-badge">🔒 32 Interactive Pages</span>
+          </button>
+        </div>
+
+        <!-- Filter Buttons Bar -->
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter works by software">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            <span>All Works</span>
+            <span class="count-badge" id="countAll">16</span>
+          </button>
+          <button class="filter-btn" data-filter="ae" role="tab" aria-selected="false">
+            <span class="tag-chip ae-chip">Ae</span>
+            <span>After Effects</span>
+            <span class="count-badge" id="countAe">2</span>
+          </button>
+          <button class="filter-btn" data-filter="pr" role="tab" aria-selected="false">
+            <span class="tag-chip pr-chip">Pr</span>
+            <span>Premiere Pro</span>
+            <span class="count-badge" id="countPr">1</span>
+          </button>
+          <button class="filter-btn" data-filter="ps" role="tab" aria-selected="false">
+            <span class="tag-chip ps-chip">Ps</span>
+            <span>Photoshop</span>
+            <span class="count-badge" id="countPs">11</span>
+          </button>
+          <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">
+            <span class="tag-chip ai-chip">Ai</span>
+            <span>Illustrator</span>
+            <span class="count-badge" id="countAi">8</span>
+          </button>
+          <button class="filter-btn" data-filter="genai" role="tab" aria-selected="false">
+            <span class="tag-chip genai-chip">AI</span>
+            <span>Generative AI</span>
+            <span class="count-badge" id="countGenAi">4</span>
+          </button>
+        </div>
+      </div>
+
+            <!-- Dynamic Project Grid -->
+      <div class="project-grid" id="projectGrid">
+        <!-- ================================================================ -->
+                <!-- DISCIPLINE 1: MOTION DESIGN & VIDEO (FEATURED FIRST) -->
+        <div class="discipline-divider" data-software="ae pr">
+          <div class="discipline-tag"><span class="disc-icon">&#127916;</span> Motion Design &amp; 3D Video (Featured First)</div>
+          <div class="discipline-line"></div>
+          <div class="discipline-count">2 Projects</div>
+        </div>
+        <!-- PROJECT 01: Unimate & Balance - 3D Product Motion Reel (After Effects, Photoshop & Illustrator) -->
+        <article class="project-card" data-software="ae ps ai" data-id="1">
+          <div class="project-image image-unimate-motion">
+            <div class="project-badges">
+              <span class="badge badge-ae"><span class="badge-tag">Ae</span> After Effects</span>
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+              <span class="badge badge-ai"><span class="badge-tag">Ai</span> Illustrator</span>
+            </div>
+            <span class="project-index">01 &bull; 3D PRODUCT MOTION REEL</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>Watch Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>COMMERCIAL 3D ANIMATION &bull; YOUTUBE REEL</small>
+              <h3>Unimate &amp; Balance &bull; 3D Product Motion</h3>
             </div>
           </div>
-
-          <div class="bento-card cert-card-lime" id="credentials">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-                <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--lime-dim);border:1px solid var(--border-lime);color:var(--lime);">VERIFIED AGENCY EXPERIENCE</span>
-                <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--mint);">Dec 2024 – Feb 2025</span>
-              </div>
-              <h3 style="font-size:1.32rem;font-weight:800;">MoreTasks Business Solution Pvt. Ltd.</h3>
-              <p style="font-family:var(--font-mono);font-size:0.76rem;color:var(--mint);margin:4px 0 10px;">Graphic Design Intern &bull; 3 Months &bull; Gurgaon, India</p>
-              <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.6;">
-                Delivered commercial packaging labels, campaign posters, social creatives, and vector brand assets within an agency production workflow.
-              </p>
+          <div class="project-meta">
+            <span class="meta-desc">Commercial 3D product motion reel for Unimate Lemon &amp; Balance Citrus drink sachets. Vector die-cut packaging in Illustrator, citrus composites in Photoshop, and 3D kinetic camera animation in After Effects.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">After Effects</span>
+              <span class="meta-tool">Photoshop</span>
+              <span class="meta-tool">Illustrator</span>
+              <span class="meta-tool">YouTube Video</span>
+              <span class="meta-year">4K 60FPS</span>
             </div>
+          </div>
+        </article>
 
-            <div class="cert-preview-box" id="certPreviewBox" role="button" tabindex="0" title="Click to inspect certificate">
-              <img src="assets/moretasks-certificate.jpg" alt="MoreTasks Business Solution Internship Certificate" loading="lazy">
+        <!-- PROJECT 02: ChatGPT - Motion Graphic & Kinetic Visuals (After Effects, Premiere Pro & Gen AI) -->
+        <article class="project-card" data-software="ae pr genai" data-id="2">
+          <div class="project-image image-chatgpt-motion">
+            <div class="project-badges">
+              <span class="badge badge-ae"><span class="badge-tag">Ae</span> After Effects</span>
+              <span class="badge badge-pr"><span class="badge-tag">Pr</span> Premiere Pro</span>
+              <span class="badge badge-genai"><span class="badge-tag">AI</span> Gen AI</span>
             </div>
-            <span class="cert-privacy-tag">✓ Verified &bull; Signature &amp; Stamp Masked for Privacy</span>
+            <span class="project-index">02 &bull; MOTION GRAPHIC</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>Watch Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>KINETIC MOTION &bull; YOUTUBE SHOWCASE</small>
+              <h3>ChatGPT &bull; Motion Graphic</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Cinematic commercial motion graphic for ChatGPT with "Unleash your creativity" kinetic typography, Mount Fuji backdrop, and frosted glassmorphism UI.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">After Effects</span>
+              <span class="meta-tool">Premiere Pro</span>
+              <span class="meta-tool">Motion Graphics</span>
+              <span class="meta-tool">YouTube Video</span>
+              <span class="meta-year">4K 60FPS</span>
+            </div>
+          </div>
+        </article>
 
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="button" class="btn btn-lime btn-sm" id="viewCertBtn">
-                <img src="public/assets/icons/eye.svg" alt="" class="icon-svg">
-                <span>Inspect Full Certificate</span>
-              </button>
-              <a href="assets/moretasks-internship-certificate.pdf" download="MoreTasks-Internship-Certificate-Kamalendu-Chanda.pdf" class="btn btn-glass btn-sm">
-                <img src="public/assets/icons/download.svg" alt="" class="icon-svg" style="filter:invert(1)">
-                <span>Download PDF Credential</span>
+        <!-- ================================================================ -->
+        
+        <!-- DISCIPLINE 2: ADOBE ILLUSTRATOR -->
+        <div class="discipline-divider" data-software="ai">
+          <div class="discipline-tag"><span class="disc-icon">&#9998;</span> Adobe Illustrator &bull; Brand Identity, Packaging &amp; Vector Art</div>
+          <div class="discipline-line"></div>
+          <div class="discipline-count">6 Projects</div>
+        </div>
+        <!-- PROJECT 03: Holy India - Brand Identity & Logo Design Thinking (Adobe Illustrator Only) -->
+        <article class="project-card" data-software="ai" data-id="3">
+          <div class="project-image image-holy-india">
+            <div class="project-badges">
+              <span class="badge badge-ai"><span class="badge-tag">Ai</span> Illustrator Only</span>
+            </div>
+            <span class="project-index">03 &bull; BRAND IDENTITY &amp; DESIGN THINKING</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>BRAND LOGO &bull; DESIGN THINKING CASE STUDY</small>
+              <h3>Holy India &bull; Logo Design Thinking</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Complete brand identity case study crafted in Illustrator. Features sacred Lotus &amp; Banyan leaf symbolism, custom fluid typography, and cultural design thinking.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Illustrator (100% Vector)</span>
+              <span class="meta-tool">Logo Design</span>
+              <span class="meta-tool">Design Thinking</span>
+              <span class="meta-year">Case Study</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 04: Pixel Pulse - Tech Brand Logo & Monogram Design (Adobe Illustrator Only) -->
+        <article class="project-card" data-software="ai" data-id="4">
+          <div class="project-image image-pixel-pulse">
+            <div class="project-badges">
+              <span class="badge badge-ai"><span class="badge-tag">Ai</span> Illustrator Only</span>
+            </div>
+            <span class="project-index">04 &bull; LOGO &amp; MONOGRAM SUITE</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>TECH BRAND &bull; 3 VECTOR CONCEPTS</small>
+              <h3>Pixel Pulse &bull; Logo Design Suite</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Tech &amp; media brand identity exploring 3 vector directions in Illustrator: fluid kinetic wave, hexagonal digital pulse, and architectural line-art monogram.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Illustrator (100% Vector)</span>
+              <span class="meta-tool">Logo Design</span>
+              <span class="meta-tool">Monogram Suite</span>
+              <span class="meta-year">Identity</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 05: Trivana - Logo & Packaging Design Suite (Illustrator & Photoshop) -->
+        <article class="project-card" data-software="ai ps" data-id="5">
+          <div class="project-image image-trivana">
+            <div class="project-badges">
+              <span class="badge badge-ai"><span class="badge-tag">Ai</span> Illustrator Logo</span>
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop Packaging</span>
+            </div>
+            <span class="project-index">05 &bull; LOGO &amp; PACKAGING (2 MODELS)</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>BRAND LOGO &bull; PRODUCT COVER</small>
+              <h3>Trivana &bull; Packaging Suite</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Logo designed in Illustrator; product packaging cover and Aloe Vera composite crafted in Photoshop across 2 color models.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Illustrator (Logo)</span>
+              <span class="meta-tool">Photoshop (Packaging)</span>
+              <span class="meta-year">Dual Model</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================================================================ -->
+        <!-- DISCIPLINE 3: PACKAGING & COMMERCIAL PRODUCT ADVERTISING -->
+        <!-- ================================================================ -->
+
+        <!-- PROJECT 06: Fine Up - 5-Flavor Soda Bottle Label Suite (Illustrator, Photoshop & Gen AI) -->
+        <article class="project-card project-wide" data-software="ai ps genai" data-id="6">
+          <div class="project-image image-fineup">
+            <div class="project-badges">
+              <span class="badge badge-ai"><span class="badge-tag">Ai</span> Illustrator Logo</span>
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+              <span class="badge badge-genai"><span class="badge-tag">AI</span> Gen AI</span>
+            </div>
+            <span class="project-index">06 &bull; 5-FLAVOR BOTTLE LABEL SUITE</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>BEVERAGE PACKAGING &bull; 5 FLAVORS</small>
+              <h3>Fine Up &bull; Carbonated Drink Suite</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Complete 5-flavor beverage bottle label suite: Orange, Cola, Jeera, Lemon-Lime, and Soda. Logo in Illustrator, AI splash plates, and Photoshop print composites.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Illustrator (Logo)</span>
+              <span class="meta-tool">Photoshop (Compositing)</span>
+              <span class="meta-tool">Gen AI (Liquid BG)</span>
+              <span class="meta-year">5 SKUs</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 07: KC Fashion Show - A4 Commercial Poster & Street Mockup (Illustrator + Gen AI Mockup) -->
+        <article class="project-card" data-software="ai genai" data-id="7">
+          <div class="project-image image-kc-fashion">
+            <div class="project-badges">
+              <span class="badge badge-ai"><span class="badge-tag">Ai</span> Illustrator</span>
+              <span class="badge badge-genai"><span class="badge-tag">AI</span> Gen AI Mockup</span>
+            </div>
+            <span class="project-index">07 &bull; A4 COMMERCIAL POSTER</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>FASHION AD &bull; STREET STOREFRONT MOCKUP</small>
+              <h3>KC Fashion &bull; A4 Poster Ad</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Chic A4 fashion event poster designed in Illustrator with avant-garde stacked typography, paired with a photorealistic boutique storefront AI mockup.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Illustrator (Layout)</span>
+              <span class="meta-tool">Gen AI (Mockup)</span>
+              <span class="meta-tool">Poster Design</span>
+              <span class="meta-year">A4 Print</span>
+            </div>
+          </div>
+        </article>
+
+                <!-- PROJECT 08: Vector Infographic Design & Recreations (Adobe Illustrator Only) -->
+        <article class="project-card" data-software="ai" data-id="8">
+          <div class="project-image image-infographic">
+            <div class="project-badges">
+              <span class="badge badge-ai"><span class="badge-tag">Ai</span> Illustrator Only</span>
+            </div>
+            <span class="project-index">08 &bull; INFOGRAPHIC DESIGN</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown &rarr;</span>
+            </button>
+            <div class="project-title">
+              <small>EDITORIAL DESIGN &bull; 3D VECTOR MODELS</small>
+              <h3>Vector Infographic &bull; Design Recreations</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Precise vector technical recreations in Illustrator: 3D multi-tier ribbon process flow and layered lightbulb business conceptual diagram.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Illustrator Only</span>
+              <span class="meta-tool">Vector Hierarchy</span>
+              <span class="meta-tool">Editorial Design</span>
+              <span class="meta-year">Vector Art</span>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- DISCIPLINE 3: ADOBE PHOTOSHOP -->
+        <div class="discipline-divider" data-software="ps">
+          <div class="discipline-tag"><span class="disc-icon">&#127912;</span> Adobe Photoshop &bull; Theatrical Key Art, Matte Painting &amp; Posters</div>
+          <div class="discipline-line"></div>
+          <div class="discipline-count">8 Projects</div>
+        </div>
+        <!-- PROJECT 09: Coca-Cola: Coke Zero - Commercial Poster (Photoshop) -->
+        <article class="project-card" data-software="ps" data-id="9">
+          <div class="project-image image-cokezero">
+            <div class="project-badges">
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+            </div>
+            <span class="project-index">09 &bull; COMMERCIAL POSTER</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown &rarr;</span>
+            </button>
+            <div class="project-title">
+              <small>BEVERAGE KEY ART &bull; COMMERCIAL</small>
+              <h3>Coca-Cola &bull; Coke Zero Poster</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Commercial product poster for Coke Zero Sugar with dynamic cola whirlpool splash, floating ice cubes, citrus slices, and dramatic rim lighting.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Photoshop (Product Art)</span>
+              <span class="meta-tool">Liquid Splash</span>
+              <span class="meta-year">Commercial</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================================================================ -->
+        <!-- PROJECT 10: Spider-Man: Miles Morales - Movie Poster Design (Photoshop) -->
+        <article class="project-card" data-software="ps" data-id="10">
+          <div class="project-image image-spiderman">
+            <div class="project-badges">
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+            </div>
+            <span class="project-index">10 &bull; MOVIE POSTER &amp; MOCKUP</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>THEATRICAL KEY ART &bull; MOCKUP</small>
+              <h3>Spider-Man: Miles Morales</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Double-exposure theatrical movie poster designed in Photoshop with rainy night bus shelter advertising mockup.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Photoshop (Key Art)</span>
+              <span class="meta-tool">Mockup Design</span>
+              <span class="meta-year">Key Art</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 11: Demon Slayer: Infinity Castle - Movie Poster Design (Photoshop) -->
+        <article class="project-card" data-software="ps" data-id="11">
+          <div class="project-image image-demonslayer">
+            <div class="project-badges">
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+            </div>
+            <span class="project-index">11 &bull; ANIME KEY ART &amp; MOCKUP</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>THEATRICAL KEY ART &bull; MOCKUP</small>
+              <h3>Demon Slayer &bull; Infinity Castle</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Theatrical anime poster designed in Photoshop featuring Tanjiro's Hinokami Kagura flame breathing and illuminated cinema lobby mockup.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Photoshop (Digital Paint)</span>
+              <span class="meta-tool">Cinema Mockup</span>
+              <span class="meta-year">Anime Art</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 12: Men in Blue: Cricket World Cup - Tribute Poster (Photoshop) -->
+        <article class="project-card" data-software="ps" data-id="12">
+          <div class="project-image image-meninblue">
+            <div class="project-badges">
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+            </div>
+            <span class="project-index">12 &bull; SPORTS TRIBUTE &amp; SUBWAY MOCKUP</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>SPORTS KEY ART &bull; COMMUTER MOCKUP</small>
+              <h3>Men in Blue &bull; Cricket Tribute</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Dynamic sports tribute poster featuring Rohit, Virat, and Hardik with tricolor smoke effects, stadium lighting, and realistic subway station mockup.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Photoshop (Composite)</span>
+              <span class="meta-tool">Sports Art</span>
+              <span class="meta-tool">Subway Mockup</span>
+              <span class="meta-year">Editorial</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 13: Gentle Giants: Elephant Sanctuary - Digital Matte Painting (Photoshop) -->
+        <article class="project-card" data-software="ps" data-id="13">
+          <div class="project-image image-elephant">
+            <div class="project-badges">
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+            </div>
+            <span class="project-index">13 &bull; MATTE PAINTING &bull; WILDLIFE</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>MATTE PAINTING &bull; PHOTO MANIPULATION</small>
+              <h3>Gentle Giants &bull; Sanctuary</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Atmospheric golden hour digital matte painting crafted in Photoshop with volumetric sun rays, misty jungle river, and wildlife photo manipulation.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Photoshop (Matte Painting)</span>
+              <span class="meta-tool">Photo Manipulation</span>
+              <span class="meta-year">Concept Art</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 14: Campus Shoes - E-Commerce Sneaker Ad & 3D Mockup (Photoshop) -->
+        <article class="project-card" data-software="ps" data-id="14">
+          <div class="project-image image-campus">
+            <div class="project-badges">
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+            </div>
+            <span class="project-index">14 &bull; SOCIAL MEDIA CAMPAIGN</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>SOCIAL AD &bull; 3D MOCKUP</small>
+              <h3>Campus Shoes &bull; Prebook Drop</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">E-commerce social media sneaker ad designed in Photoshop with Instagram and Facebook 3D mobile mockup.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Photoshop (Ad Design)</span>
+              <span class="meta-tool">Social Media</span>
+              <span class="meta-year">E-Commerce</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 15: Peaceful Yoga: Mind & Body - Event Poster (Photoshop) -->
+        <article class="project-card" data-software="ps" data-id="15">
+          <div class="project-image image-yoga">
+            <div class="project-badges">
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+            </div>
+            <span class="project-index">15 &bull; WELLNESS POSTER</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>EVENT POSTER &bull; WELLNESS</small>
+              <h3>Peaceful Yoga &bull; Event Poster</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Calming wellness event poster designed in Photoshop with circular nature vignette, fluid shapes, and typography.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Photoshop (Layout)</span>
+              <span class="meta-tool">Poster Design</span>
+              <span class="meta-year">Print</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 16: Artificial Intelligence for Beginners - Social Media Course Ad (Photoshop, Illustrator & Gen AI) -->
+        <article class="project-card" data-software="ps ai genai" data-id="16">
+          <div class="project-image image-ai-course">
+            <div class="project-badges">
+              <span class="badge badge-ps"><span class="badge-tag">Ps</span> Photoshop</span>
+              <span class="badge badge-ai"><span class="badge-tag">Ai</span> Illustrator</span>
+              <span class="badge badge-genai"><span class="badge-tag">AI</span> Gen AI</span>
+            </div>
+            <span class="project-index">16 &bull; 16-BIT PSB COURSE AD</span>
+            <button class="project-play-btn" aria-label="Open project details">
+              <span>View Breakdown ↗</span>
+            </button>
+            <div class="project-title">
+              <small>PS 16-BIT PSB &bull; ILLUSTRATOR &amp; GEN AI</small>
+              <h3>AI for Beginners &bull; Course Ad</h3>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="meta-desc">Square social media course ad built in a Photoshop 16-bit .PSB pipeline with 9 nested Smart Objects, Illustrator icons, painted strokes, and Gen AI stock imagery.</span>
+            <div class="meta-tags">
+              <span class="meta-tool">Photoshop (16-Bit PSB)</span>
+              <span class="meta-tool">Illustrator (Icons)</span>
+              <span class="meta-tool">Gen AI (Stock Assets)</span>
+              <span class="meta-year">Social Ad</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SHOWREEL & YOUTUBE VIDEO SECTION -->
+    <section class="showreel section-pad" id="showreel">
+      <div class="section-kicker">
+        <span>04 / SHOWREEL</span>
+        <span class="kicker-rule"></span>
+        <span>VIDEO &bull; MOTION IN ACTION</span>
+      </div>
+
+      <div class="showreel-wrap">
+        <div class="showreel-header">
+          <h2>
+            Motion &amp; Edit <em>Showreel.</em>
+          </h2>
+          <p>
+            Featured video pieces: <strong>Unimate &amp; Balance 3D Product Motion Reel</strong> and <strong>ChatGPT Motion Graphic</strong> — kinetic typography, 3D camera choreography, and visual composites by Kamalendu (KC_Din).
+          </p>
+          <div class="showreel-switcher" id="showreelSwitcher">
+            <button type="button" class="reel-switch-btn active" data-videoid="s3BlFzT4MIk" data-title="Unimate &amp; Balance — 3D Product Motion Reel • by KC_Din" data-url="https://youtube.com/shorts/s3BlFzT4MIk?feature=share">
+              <span class="soc-dot yt-dot"></span>
+              <span>▶ 01 / Unimate &amp; Balance (3D Product Reel)</span>
+            </button>
+            <button type="button" class="reel-switch-btn" data-videoid="UhjRv-46pgg" data-title="Motion graphic of ChatGPT • by KC_Din" data-url="https://youtu.be/UhjRv-46pgg">
+              <span class="soc-dot yt-dot"></span>
+              <span>▶ 02 / ChatGPT (Kinetic Motion Graphic)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Video Player Wrapper (Supports custom interactive player or YouTube Embed) -->
+        <div class="reel-player-container" id="reelPlayer">
+          
+          <!-- YouTube Iframe Container (Active with Kamalendu's ChatGPT Motion Graphic) -->
+          <div class="youtube-player-wrap" id="youtubePlayerWrap">
+            <iframe id="youtubeIframe" src="https://www.youtube.com/embed/s3BlFzT4MIk?rel=0" title="Unimate & Balance — 3D Product Motion Reel by Kamalendu (KC_Din)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+
+          <!-- Bottom Action Bar for Video -->
+          <div class="reel-video-bar">
+            <div class="reel-video-info">
+              <span class="reel-video-badge"><span class="soc-dot yt-dot"></span> YOUTUBE MOTION SHOWCASE</span>
+              <h4 class="reel-video-title" id="reelVideoTitle">Unimate &amp; Balance — 3D Product Motion Reel &bull; by KC_Din</h4>
+            </div>
+            <div class="reel-video-actions">
+              <a href="https://youtube.com/shorts/s3BlFzT4MIk?feature=share" id="reelWatchLink" target="_blank" rel="noopener noreferrer" class="social-text-btn">
+                <span>Watch on YouTube</span> ↗
+              </a>
+              <a href="https://www.youtube.com/@kc__din70" target="_blank" rel="noopener noreferrer" class="social-text-btn">
+                <span class="soc-dot yt-dot"></span> <span>Visit @kc__din70</span>
               </a>
             </div>
           </div>
@@ -378,154 +969,386 @@
       </div>
     </section>
 
-    <!-- =======================================================================
-         SECTION 5: CONTACT & PASSCODE MASTER PDF
-         ======================================================================= -->
-    <section class="section-pad" id="contact">
-      <div class="container">
-        <div class="section-eyebrow">04 / COLLABORATE WITH KC_DIN</div>
-        <h2 class="section-heading">Let's Create Something <em>Unforgettable.</em></h2>
+    <!-- CREATIVE PIPELINE SECTION -->
+    <section class="approach section-pad" id="pipeline">
+      <div class="approach-bg" aria-hidden="true"></div>
+      <div class="approach-content">
+        <div class="section-kicker">
+          <span>05 / PIPELINE</span>
+          <span class="kicker-rule"></span>
+          <span>HOW PROJECTS ARE BUILT</span>
+        </div>
 
-        <div class="contact-bento">
-          <div class="bento-card">
-            <div>
-              <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:10px;">Direct Contact &amp; Archive</h3>
-              <p style="color:var(--text-secondary);font-size:0.94rem;line-height:1.65;margin-bottom:18px;">
-                Available for 3D motion commercials, YouTube edits, brand identity systems, and packaging commissions worldwide.
-              </p>
+        <div class="approach-grid">
+          <div>
+            <h2>
+              The Creative<br>
+              <em>Workflow.</em>
+            </h2>
+            <p class="pipeline-intro">
+              Connecting vector design, matte textures, rhythmic editing, and motion dynamics into one cohesive pipeline.
+            </p>
+          </div>
 
-              <div style="padding:14px 16px;border-radius:var(--radius-md);background:rgba(5,10,7,0.75);border:1px solid var(--border-medium);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
-                <div>
-                  <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);display:block;">DIRECT EMAIL</span>
-                  <strong style="font-size:0.95rem;color:var(--lime);">kamalenduwork70@gmail.com</strong>
+          <div class="approach-list">
+            <!-- Phase 1: Illustrator & AI -->
+            <article class="pipeline-card">
+              <span class="pipeline-num">01</span>
+              <div>
+                <div class="pipeline-app">
+                  <span class="app-chip ai-chip">Ai</span>
+                  <span class="app-chip genai-chip">AI</span>
+                  <small>CONCEPT &amp; VECTOR ASSETS</small>
                 </div>
-                <button type="button" class="btn btn-glass btn-sm" id="copyEmailBtn">
-                  <img src="public/assets/icons/copy.svg" alt="" class="icon-svg" style="width:14px;height:14px;filter:invert(1)">
-                  <span>Copy</span>
-                </button>
+                <h3>Vectors, Concept &amp; Typography</h3>
+                <p>Generating initial visual concepts, geometric vectors, brand marks, and typography built for animation.</p>
               </div>
-            </div>
+              <b class="pipeline-icon">✳</b>
+            </article>
 
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <a href="https://www.youtube.com/@kc__din70" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">YouTube ↗</a>
-              <a href="https://ig.me/m/kc.din" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">Instagram DM ↗</a>
-              <a href="https://www.linkedin.com/in/kamalendu-chanda-324703339" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">LinkedIn ↗</a>
-              <button type="button" class="btn btn-outline btn-sm" data-open-pdf-modal>
-                <img src="public/assets/icons/lock.svg" alt="" class="icon-svg" style="width:13px;height:13px;filter:invert(86%) sepia(42%) saturate(900%) hue-rotate(24deg);">
-                <span>Unlock Master PDF</span>
-              </button>
+            <!-- Phase 2: Photoshop -->
+            <article class="pipeline-card">
+              <span class="pipeline-num">02</span>
+              <div>
+                <div class="pipeline-app">
+                  <span class="app-chip ps-chip">Ps</span>
+                  <small>ADOBE PHOTOSHOP</small>
+                </div>
+                <h3>Matte Painting &amp; Texturing</h3>
+                <p>Digital matte backgrounds, photo manipulation, lighting passes, depth separation, and mood color grading.</p>
+              </div>
+              <b class="pipeline-icon">✳</b>
+            </article>
+
+            <!-- Phase 3: Premiere Pro -->
+            <article class="pipeline-card">
+              <span class="pipeline-num">03</span>
+              <div>
+                <div class="pipeline-app">
+                  <span class="app-chip pr-chip">Pr</span>
+                  <small>ADOBE PREMIERE PRO</small>
+                </div>
+                <h3>Timeline Pacing &amp; Audio Rhythm</h3>
+                <p>Timeline assembly, cutting on the beat, sound design, sound effects placement, and Lumetri color grading.</p>
+              </div>
+              <b class="pipeline-icon">✳</b>
+            </article>
+
+            <!-- Phase 4: After Effects -->
+            <article class="pipeline-card">
+              <span class="pipeline-num">04</span>
+              <div>
+                <div class="pipeline-app">
+                  <span class="app-chip ae-chip">Ae</span>
+                  <small>ADOBE AFTER EFFECTS</small>
+                </div>
+                <h3>Motion Magic &amp; Final Polish</h3>
+                <p>Keyframing, 2.5D camera moves, optical flares, glow passes, speed ramps, and delivering master 4K renders.</p>
+              </div>
+              <b class="pipeline-icon">✳</b>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / HIRE SECTION -->
+    <section class="contact section-pad" id="contact">
+      <div class="contact-orb" aria-hidden="true">✳</div>
+      
+      <div class="section-kicker">
+        <span>06 / CONTACT</span>
+        <span class="kicker-rule"></span>
+        <span>LET’S COLLABORATE</span>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-main">
+          <p class="eyebrow">
+            <span class="live-dot"></span> AVAILABLE FOR NEW COMMISSIONS
+          </p>
+          <h2>
+            Let’s build something<br>
+            <em>remarkable.</em>
+          </h2>
+          <p>
+            Available for motion graphics, video editing, poster art, and visual direction.
+          </p>
+
+          <!-- Direct Info Chips -->
+          <div class="contact-chips">
+            <div class="info-chip">
+              <span class="chip-title">DIRECT INSTAGRAM CHAT:</span>
+              <a href="https://ig.me/m/kc.din" target="_blank" rel="noopener noreferrer" class="chip-val chip-insta-val">
+                <span class="soc-dot insta-dot"></span> @kc.din (Direct Message) ↗
+              </a>
+            </div>
+            <div class="info-chip">
+              <span class="chip-title">DIRECT EMAIL:</span>
+              <a href="mailto:kamalenduwork70@gmail.com" class="chip-val chip-email-val">kamalenduwork70@gmail.com</a>
+            </div>
+            <div class="info-chip">
+              <span class="chip-title">LOCATION:</span>
+              <span class="chip-val">India &bull; Remote Worldwide</span>
+            </div>
+            <div class="info-chip">
+              <span class="chip-title">TOOLS:</span>
+              <span class="chip-val">After Effects, Premiere Pro, Photoshop, Illustrator, Generative AI</span>
             </div>
           </div>
 
-          <form class="contact-form-panel" id="contactForm">
-            <div class="form-grid-row">
-              <div class="field-group">
-                <label for="clientName">Your Name *</label>
-                <input type="text" id="clientName" class="field-input" placeholder="e.g. Alex Mercer" required>
+          <!-- Social Media Bar in Contact -->
+          <div class="contact-social-bar">
+            <span class="social-bar-label">SOCIAL MEDIA:</span>
+            <div class="social-links-row">
+              <a href="https://www.youtube.com/@kc__din70" target="_blank" rel="noopener noreferrer" class="social-text-btn" id="contactYtLink">
+                <span class="soc-dot yt-dot"></span> YouTube (@kc__din70)
+              </a>
+              <a href="https://ig.me/m/kc.din" target="_blank" rel="noopener noreferrer" class="social-text-btn" id="contactInstaLink">
+                <span class="soc-dot insta-dot"></span> Instagram DM (@kc.din)
+              </a>
+              <a href="https://www.linkedin.com/in/kamalendu-chanda-324703339" target="_blank" rel="noopener noreferrer" class="social-text-btn" id="contactLinkedinLink">
+                <span class="soc-dot linkedin-dot"></span> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-action-box">
+            <a class="button button-insta" href="https://ig.me/m/kc.din" target="_blank" rel="noopener noreferrer" title="Chat directly with Kamalendu on Instagram DM">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <span>Message on Instagram DM</span>
+              <span class="btn-icon">↗</span>
+            </a>
+            <a class="button button-lime" href="mailto:kamalenduwork70@gmail.com?subject=Project%20Inquiry%20for%20Kamalendu">
+              <span>Send An Email</span>
+              <span class="btn-icon">↗</span>
+            </a>
+            <a class="button button-glass" href="#work">
+              <span>Back to Top</span>
+              <span class="btn-icon">↑</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Inquiry Card -->
+        <div class="contact-card">
+          <h3 class="card-title">Quick Inquiry</h3>
+          <p class="card-sub">Send a message below, or chat directly on <a href="https://ig.me/m/kc.din" target="_blank" rel="noopener noreferrer" style="color: #ea77ff; text-decoration: underline;"><strong>Instagram DM (@kc.din) ↗</strong></a>:</p>
+          
+          <form class="quick-inquiry" id="inquiryForm" action="https://formsubmit.co/kamalenduwork70@gmail.com" method="POST">
+            <!-- FormSubmit Email Routing & Configurations -->
+            <input type="hidden" name="_subject" value="New Project Inquiry for Kamalendu!">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <div class="form-group">
+              <label for="clientName">YOUR NAME</label>
+              <input type="text" id="clientName" name="name" placeholder="Name or Company" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="clientEmail">YOUR EMAIL</label>
+              <input type="email" id="clientEmail" name="email" placeholder="client@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label>SERVICE NEEDED</label>
+              <div class="form-checkboxes">
+                <label class="cb-label"><input type="checkbox" name="service_ae" value="After Effects Motion" checked> After Effects Motion</label>
+                <label class="cb-label"><input type="checkbox" name="service_pr" value="Premiere Pro Video Edit" checked> Premiere Pro Video Edit</label>
+                <label class="cb-label"><input type="checkbox" name="service_ps" value="Photoshop Digital Art"> Photoshop Digital Art</label>
+                <label class="cb-label"><input type="checkbox" name="service_ai" value="Illustrator Vector Design"> Illustrator Vector Design</label>
+                <label class="cb-label"><input type="checkbox" name="service_genai" value="Generative AI Concepting"> Generative AI Concepting</label>
               </div>
-              <div class="field-group">
-                <label for="clientEmail">Your Email *</label>
-                <input type="email" id="clientEmail" class="field-input" placeholder="name@studio.com" required>
-              </div>
             </div>
-            <div class="field-group">
-              <label for="clientService">Project Scope</label>
-              <input type="text" id="clientService" class="field-input" placeholder="e.g. 3D Product Motion, Video Edit, Brand Identity...">
+
+            <div class="form-group">
+              <label for="clientMessage">PROJECT DETAILS</label>
+              <textarea id="clientMessage" name="message" rows="3" placeholder="Timeline, scope, or reference links..."></textarea>
             </div>
-            <div class="field-group">
-              <label for="clientMessage">Project Details</label>
-              <textarea id="clientMessage" rows="3" class="field-input" placeholder="Share timeline, goals, or references..."></textarea>
-            </div>
-            <div id="contactFormStatus" class="alert-box"></div>
-            <button type="submit" class="btn btn-lime" style="width:100%;">
-              <img src="public/assets/icons/mail.svg" alt="" class="icon-svg">
-              <span>Send Inquiry Directly</span>
+
+            <button type="submit" class="button button-lime w-100" id="inquirySubmitBtn">
+              <span>Send Message</span>
+              <span>→</span>
             </button>
+
+            <!-- Dynamic Live AJAX Status Container -->
+            <div class="form-status" id="formStatus" aria-live="polite"></div>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div>
-          <strong style="color:var(--text-primary);">Kamalendu Chanda <span style="color:var(--lime);">&bull; KC_Din</span></strong>
-          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">&copy; <span id="footerYear">2026</span> All Rights Reserved. Motion Design &amp; Visual Studio.</p>
-        </div>
-        <div class="footer-links">
-          <a href="#work">Works</a>
-          <a href="#showreel">Showreel</a>
-          <a href="#about">About</a>
-          <a href="#credentials">Credentials</a>
-          <button type="button" style="background:none;border:0;cursor:pointer;color:var(--lime);font-weight:700;" data-open-pdf-modal>🔒 Passcode PDF</button>
-        </div>
-      </div>
-    </div>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a class="wordmark" href="#home">
+      <span class="mark">K<span>.</span></span>
+      <span class="wordmark-name">KAMALENDU</span>
+    </a>
+    <span class="footer-note">AFTER EFFECTS &bull; PREMIERE PRO &bull; PHOTOSHOP &bull; ILLUSTRATOR &bull; AI <b>✳</b></span>
+    <span class="footer-copy">&copy; <span id="year">2026</span> KAMALENDU. ALL RIGHTS RESERVED.</span>
+    <button type="button" class="footer-pdf-btn" id="footerMasterPdfBtn" title="Export Master Portfolio PDF Lookbook">
+      <span>📥 Master Lookbook PDF (Unwatermarked) 🔒</span>
+    </button>
+    <a class="back-top" href="#home">TOP ↑</a>
   </footer>
 
-  <!-- MODALS -->
-  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-dialog">
-      <button type="button" class="modal-close-btn" id="projectModalClose" aria-label="Close project modal">✕</button>
-      <div id="projectModalContent"></div>
+      <button class="modal-close" id="modalClose" aria-label="Close project modal">&times;</button>
+      
+      <div class="modal-body" id="modalContent">
+        <!-- Content will be injected dynamically by script.js -->
+      </div>
     </div>
   </div>
 
-  <div class="lightbox-overlay" id="artworkLightbox" aria-hidden="true">
-    <div class="lightbox-topbar">
-      <div>
-        <strong id="lightboxTitle" style="font-size:0.95rem;color:var(--text-primary);display:block;">Artwork Viewer</strong>
-        <span id="lightboxCaption" style="font-size:0.76rem;color:var(--text-muted);"></span>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-        <span id="lightboxCounter" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--mint);">1 / 1</span>
-        <button type="button" class="btn btn-glass btn-sm" id="lightboxZoomBtn">100% Scale</button>
-        <button type="button" class="btn btn-outline btn-sm" id="lightboxWatermarkBtn">⬇ Download (© KC_Din)</button>
-        <button type="button" class="btn btn-glass btn-sm" id="lightboxCloseBtn">✕ Close</button>
-      </div>
-    </div>
-    <div class="lightbox-stage" id="lightboxStage">
-      <button type="button" class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">←</button>
-      <img src="" alt="" id="lightboxImg" class="lightbox-img">
-      <button type="button" class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">→</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="pdfPasscodeModal" aria-hidden="true">
-    <div class="modal-dialog modal-dialog--narrow">
-      <button type="button" class="modal-close-btn" id="pdfModalCloseBtn" aria-label="Close PDF export modal">✕</button>
-      <div class="section-eyebrow" style="margin-bottom:8px;">MASTER PORTFOLIO ARCHIVE</div>
-      <h3 style="font-size:1.4rem;font-weight:800;margin-bottom:8px;">Interactive 30-Page Lookbook PDF</h3>
-      <p style="font-size:0.86rem;color:var(--text-secondary);line-height:1.55;">
-        Enter your creator passcode to download the full unwatermarked interactive PDF with clickable YouTube links and full-resolution sheets.
-      </p>
-
-      <form id="pdfPasscodeForm">
-        <div class="passcode-input-wrap">
-          <input type="password" id="pdfPasscodeInput" class="passcode-field" maxlength="10" placeholder="••••••" autocomplete="off" required>
-          <button type="button" class="passcode-eye-btn" id="pdfEyeToggleBtn" title="Toggle passcode visibility">
-            <img src="public/assets/icons/eye.svg" alt="Show" class="icon-svg" style="filter:invert(1)">
-          </button>
+  <!-- MASTER PDF EXPORT SECURITY MODAL -->
+  <div class="modal-backdrop pdf-export-backdrop" id="masterPdfModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog pdf-export-dialog">
+      <button class="modal-close" id="masterPdfModalClose" aria-label="Close export dialog">&times;</button>
+      
+      <div class="pdf-export-content">
+        <div class="pdf-export-header">
+          <div class="pdf-export-icon-wrap">
+            <span class="pdf-shield-icon">🛡️</span>
+            <span class="pdf-file-icon">📄</span>
+          </div>
+          <div class="pdf-badge-tag">AUTHENTIC CREATOR ARCHIVE • 32 INTERACTIVE PAGES • 4K VIDEO LINKS</div>
+          <h3 class="pdf-modal-title">Download Master Portfolio Lookbook</h3>
+          <p class="pdf-modal-subtitle">
+            Interactive widescreen presentation PDF compiling all 16 commercial motion reels, vector brand identities, packaging suites, and theatrical key art composites in original quality with active video playback links.
+          </p>
         </div>
-        <div id="pdfErrorBox" class="alert-box alert-error">Incorrect passcode. Unwatermarked master file restricted to creator.</div>
-        <div id="pdfSuccessBox" class="alert-box alert-success">✓ Passcode Verified! Exporting unwatermarked PDF...</div>
-        <button type="submit" class="btn btn-lime" style="width:100%;">
-          <img src="public/assets/icons/lock-open.svg" alt="" class="icon-svg">
-          <span>Unlock &amp; Download Unwatermarked PDF</span>
-        </button>
-      </form>
 
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);text-align:center;">
-        <span style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:8px;">Public Visitor Preview (Watermarked © KC_Din):</span>
-        <a href="assets/kamalendu-portfolio-watermarked-preview.pdf" download="Kamalendu-Portfolio-Watermarked-Preview.pdf" class="btn btn-glass btn-sm" style="width:100%;">
-          ⬇ Download Watermarked Preview PDF
-        </a>
+        <div class="pdf-export-body">
+          <!-- Security Passcode Form -->
+          <div class="pdf-passcode-box">
+            <div class="pdf-passcode-header">
+              <label for="pdfPasscodeInput" class="pdf-passcode-label">
+                <span class="lock-icon">🔒</span>
+                <span>Enter Creator Passcode for Unwatermarked Master PDF:</span>
+              </label>
+              <span class="pdf-auth-note">Passcode Protected</span>
+            </div>
+
+            <form id="masterPdfForm" class="pdf-passcode-form" onsubmit="return false;">
+              <div class="pdf-input-wrap">
+                <input 
+                  type="password" 
+                  id="pdfPasscodeInput" 
+                  class="pdf-passcode-input" 
+                  placeholder="Enter 6-digit passcode..." 
+                  autocomplete="off"
+                  maxlength="20"
+                >
+                <button type="button" class="pdf-eye-btn" id="pdfPasscodeToggle" title="Toggle password visibility">
+                  <span id="pdfEyeIcon">👁️</span>
+                </button>
+              </div>
+              
+              <button type="submit" class="button button-lime pdf-unlock-btn" id="pdfUnlockSubmitBtn">
+                <span>🔓 Unlock &amp; Download Unwatermarked PDF</span>
+              </button>
+            </form>
+
+            <!-- Error message container -->
+            <div class="pdf-passcode-error" id="pdfPasscodeError" style="display: none;">
+              <span class="error-icon">⚠️</span>
+              <span class="error-text" id="pdfPasscodeErrorText">Incorrect passcode. Unwatermarked master archive is restricted to creator.</span>
+            </div>
+
+            <!-- Success message container -->
+            <div class="pdf-passcode-success" id="pdfPasscodeSuccess" style="display: none;">
+              <span class="success-icon">✓</span>
+              <span class="success-text">Passcode verified! Downloading unwatermarked high-resolution PDF lookbook...</span>
+            </div>
+          </div>
+
+          <!-- Public Preview Option -->
+          <div class="pdf-preview-fallback">
+            <div class="pdf-fallback-divider">
+              <span>OR PUBLIC VISITOR ACCESS</span>
+            </div>
+            <div class="pdf-fallback-action">
+              <div class="fallback-info">
+                <strong>Looking for client evaluation or public reference?</strong>
+                <p>Download the watermarked preview PDF lookbook (no passcode required).</p>
+              </div>
+              <a href="assets/kamalendu-portfolio-watermarked-preview.pdf" download="Kamalendu-Chanda-Portfolio-Preview.pdf" class="button button-glass button-sm pdf-preview-dl-btn" id="pdfPreviewDlBtn">
+                <span>Preview PDF (Watermarked © KC_Din) ↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdf-export-footer">
+          <span>Author: Kamalendu Chanda (KC_Din) • Contact: kamalenduwork70@gmail.com</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <script type="module" src="src/main.js"></script>
+  <!-- MASTER 100% ARTWORK LIGHTBOX / FULL-VIEW ZOOM VIEWER -->
+  <div class="artwork-lightbox" id="artworkLightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="artwork-lightbox-backdrop" id="lightboxBackdrop"></div>
+    
+    <!-- Top Control Bar -->
+    <header class="artwork-lightbox-bar">
+      <div class="artwork-lightbox-meta">
+        <span class="artwork-lightbox-counter" id="lightboxCounter">1 / 1</span>
+        <div class="artwork-lightbox-titles">
+          <h4 class="artwork-lightbox-title" id="lightboxTitle">Project Artwork</h4>
+          <p class="artwork-lightbox-caption" id="lightboxCaption">Artwork Preview</p>
+        </div>
+      </div>
+
+      <div class="artwork-lightbox-controls">
+        <button class="lightbox-action-btn" id="lightboxZoomToggle" type="button" title="Toggle between Fit View and 100% Actual Scale">
+          <span class="lightbox-btn-icon" id="lightboxZoomIcon">🔍</span>
+          <span class="lightbox-btn-text" id="lightboxZoomLabel">100% Scale</span>
+        </button>
+
+        <button class="lightbox-action-btn lightbox-action-download" id="lightboxWatermarkDownload" type="button" title="Download artwork with official © KC_Din watermark">
+          <span class="lightbox-btn-icon">⬇</span>
+          <span class="lightbox-btn-text">Download (Watermarked © KC_Din)</span>
+        </button>
+
+        <button class="lightbox-close-btn" id="lightboxClose" type="button" aria-label="Close Lightbox (Esc)">&times;</button>
+      </div>
+    </header>
+
+    <!-- Stage / Viewport -->
+    <div class="artwork-lightbox-stage" id="lightboxStage">
+      <div class="artwork-lightbox-wrap" id="lightboxWrap">
+        <img src="" alt="" id="lightboxImg" class="artwork-lightbox-img" draggable="false">
+      </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="lightbox-nav-btn lightbox-nav-prev" id="lightboxPrev" type="button" aria-label="Previous artwork (Left Arrow)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="lightbox-nav-btn lightbox-nav-next" id="lightboxNext" type="button" aria-label="Next artwork (Right Arrow)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+
+    <!-- Bottom Hint for Mobile / Desktop -->
+    <div class="lightbox-footer-hint" id="lightboxFooterHint">
+      <span>Tap image to zoom 100% • Swipe left/right to browse • Esc or &times; to exit</span>
+    </div>
+  </div>
+
+  <!-- Interactive Motion Studio Cursor (Desktop Only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing">
+      <span class="cursor-text" id="cursorText"></span>
+    </div>
+  </div>
+
+  <script src="script.js?v=10.0"></script>
 </body>
 </html>

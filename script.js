@@ -433,6 +433,30 @@ const PROJECTS_CONFIG = [
       'Photoshop: Editorial hierarchy layout for date, time, venue, and bulleted wellness benefits.'
     ],
     deliverables: 'Print-Ready Event Poster PSD (300 DPI), Digital Display Key Art, and Social Flyer Formats.'
+  },
+  {
+    id: 16,
+    title: 'Artificial Intelligence for Beginners — Social Media Course Ad',
+    subtitle: 'PHOTOSHOP 16-BIT PSB COMPOSITE • ILLUSTRATOR & GEN AI STOCK',
+    category: 'Social Media Advertising & Digital Composite',
+    software: ['ps', 'ai', 'genai'],
+    image: 'assets/ai-course-ad-poster.jpg',
+    gallery: [
+      { url: 'assets/ai-course-ad-poster.jpg', label: 'Final Composite Ad — "Artificial Intelligence for Beginners" (1080x1080, 300 PPI)' },
+      { url: 'assets/ai-course-girl-stock.png', label: 'AI Stock Asset: Isolated Girl in Purple Hoodie with Laptop (persion Smart Object)' },
+      { url: 'assets/ai-course-brush-strokes.png', label: 'Photoshop Brushwork Layer: Yellow & Violet Painted Headline Strokes' },
+      { url: 'assets/ai-course-icons-triad.png', label: 'Adobe Illustrator Component: Three-Icon Benefit Bar (Projects, Basics, Tools)' },
+      { url: 'assets/ai-course-lightbulb.png', label: 'Visual Eye-Guide Asset: Isolated Yellow Lightbulb Graphic' },
+      { url: 'assets/ai-course-fluted-glass.jpg', label: 'Atmospheric Overlay Texture: Vertical Fluted Glass (Soft Light Blend + Mask)' }
+    ],
+    spec: 'Photoshop 16-Bit .PSB (9 Nested Smart Objects) + Illustrator + Gen AI Stock • 300 DPI',
+    desc: 'Square social media course advertisement crafted in a modular Adobe Photoshop 16-bit Large Document (.psb) pipeline containing 9 nested Smart Objects. Combines Generative AI custom stock imagery (the purple-hoodie student character with laptop, yellow lightbulb, and vertical fluted-glass refraction overlay), Adobe Illustrator vector iconography and Enroll Now CTA pill, expressive brush lettering (Permanent Marker, MadArtist, Segoe Print) over painted yellow and violet strokes, and Soft Light atmospheric glass streaks.',
+    pipeline: [
+      'Generative AI Stock Synthesis: Generating and isolating custom illustrated stock assets (character in purple hoodie with glasses & laptop, glowing lightbulb, and fluted glass texture).',
+      'Adobe Illustrator: Designing crisp vector benefit icons (Practical Projects graph, AI Basics CPU chip, Real-World Tools gear), dividers, and Enroll Now CTA pill.',
+      'Adobe Photoshop (16-Bit PSB Compositing): Layering Soft Light masked fluted glass lighting over pastel radial color fills, painted brushstroke Smart Objects, and Permanent Marker / MadArtist / Inter typography.'
+    ],
+    deliverables: '16-Bit Master .PSB (9 Nested Smart Objects), 1080x1080 Social Ad Master, and Isolated Vector/Stock Asset Kit.'
   }
 ];
 
@@ -453,7 +477,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initArtworkProtection();
   initMasterPdfExport();
-  initEmailCopy();
 
   // Advanced Interactive Animations
   initCustomCursor();
@@ -482,51 +505,25 @@ function initSocialLinks() {
   if (linkedinContact) linkedinContact.href = SOCIAL_LINKS.linkedin;
 }
 
-// NAVIGATION & FLOATING HEADER
+// NAVIGATION
 function initNavigation() {
-  const header = document.getElementById('siteHeader');
-  const mobileToggle = document.getElementById('mobileToggle');
-  const mobileDrawer = document.getElementById('mobileDrawer');
+  const menuBtn = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav');
 
-  // Sticky blur on scroll
-  if (header) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 40) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    }, { passive: true });
-  }
-
-  // Mobile menu toggle
-  if (mobileToggle && mobileDrawer) {
-    mobileToggle.addEventListener('click', () => {
-      const open = mobileToggle.getAttribute('aria-expanded') === 'true';
-      mobileToggle.setAttribute('aria-expanded', String(!open));
-      mobileToggle.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
-      mobileDrawer.classList.toggle('open', !open);
-      document.body.style.overflow = !open ? 'hidden' : '';
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', () => {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      menuBtn.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+      nav.classList.toggle('open', !open);
     });
 
-    mobileDrawer.querySelectorAll('a, button').forEach(link => {
+    nav.querySelectorAll('a, button').forEach(link => {
       link.addEventListener('click', () => {
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileToggle.setAttribute('aria-label', 'Open navigation');
-        mobileDrawer.classList.remove('open');
-        document.body.style.overflow = '';
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open navigation');
+        nav.classList.remove('open');
       });
-    });
-  }
-
-  // Legacy fallback support
-  const legacyMenuBtn = document.querySelector('.menu-toggle');
-  const legacyNav = document.querySelector('.nav');
-  if (legacyMenuBtn && legacyNav) {
-    legacyMenuBtn.addEventListener('click', () => {
-      const open = legacyMenuBtn.getAttribute('aria-expanded') === 'true';
-      legacyMenuBtn.setAttribute('aria-expanded', String(!open));
-      legacyNav.classList.toggle('open', !open);
     });
   }
 }
@@ -1432,7 +1429,7 @@ function initCustomCursor() {
     });
   }
 
-  attachHover('.project-card', 'cursor-hover', '');
+  attachHover('.project-card', 'cursor-card-hover', 'VIEW ↗');
   attachHover('#playReelBtn, .reel-poster', 'cursor-card-hover', 'PLAY ▶');
   attachHover('.button, .nav-cta, .filter-btn, .soft-pill, .social-icon-btn, .social-text-btn, .portfolio-link, .under-link', 'cursor-hover', '');
 }
@@ -2093,8 +2090,7 @@ function initMasterPdfExport() {
   const triggers = [
     document.getElementById('navMasterPdfBtn'),
     document.getElementById('openMasterPdfBtn'),
-    document.getElementById('footerMasterPdfBtn'),
-    document.getElementById('mobileMasterPdfBtn')
+    document.getElementById('footerMasterPdfBtn')
   ];
 
   function openPdfModal() {
@@ -2180,7 +2176,7 @@ function initMasterPdfExport() {
 
       showSecurityToast(
         'Passcode Verified • Creator Archive',
-        'Downloading unwatermarked 30-page Interactive Master Portfolio Lookbook PDF...'
+        'Downloading unwatermarked 32-page Interactive Master Portfolio Lookbook PDF...'
       );
 
       setTimeout(() => {
@@ -2237,24 +2233,3 @@ function initMasterPdfExport() {
 }
 window.initMasterPdfExport = initMasterPdfExport;
 
-
-
-// 1-CLICK EMAIL COPY HELPER
-function initEmailCopy() {
-  const copyBtn = document.getElementById('copyEmailBtn');
-  if (!copyBtn) return;
-  copyBtn.addEventListener('click', () => {
-    const email = 'kamalenduwork70@gmail.com';
-    navigator.clipboard.writeText(email).then(() => {
-      const icon = document.getElementById('copyEmailIcon');
-      if (icon) icon.textContent = '✓ Copied!';
-      showSecurityToast('Email Copied', 'kamalenduwork70@gmail.com copied to clipboard.');
-      setTimeout(() => {
-        if (icon) icon.textContent = '📋 Copy';
-      }, 3000);
-    }).catch(() => {
-      showSecurityToast('Contact Email', 'kamalenduwork70@gmail.com');
-    });
-  });
-}
-window.initEmailCopy = initEmailCopy;
