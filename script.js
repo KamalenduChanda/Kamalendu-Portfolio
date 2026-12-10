@@ -84,6 +84,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'COMMERCIAL 3D PRODUCT ANIMATION & MOTION GRAPHICS',
     category: 'Motion Graphics & 3D Product Animation',
     software: ['ae', 'ps', 'ai'],
+    uploadedAt: '15 Nov 2026 • 2:30 AM IST',
+    updatedAt: '15 Nov 2026 • 2:30 AM IST',
     image: 'assets/unimate-lemon-sachet.png',
     youtubeId: 's3BlFzT4MIk',
     youtubeUrl: 'https://youtube.com/shorts/s3BlFzT4MIk?feature=share',
@@ -111,6 +113,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'KINETIC MOTION GRAPHIC & YOUTUBE SHOWCASE',
     category: 'Motion Graphics & Video Animation',
     software: ['ae', 'pr', 'genai'],
+    uploadedAt: '14 Nov 2026 • 8:24 PM IST',
+    updatedAt: '14 Nov 2026 • 8:24 PM IST',
     image: 'assets/chatgpt-motion-thumb.jpg',
     youtubeId: 'UhjRv-46pgg',
     youtubeUrl: 'https://youtu.be/UhjRv-46pgg',
@@ -137,6 +141,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'SACRED SYMBOLISM & VECTOR TYPOGRAPHY CASE STUDY',
     category: 'Brand Identity & Logo Design',
     software: ['ai'],
+    uploadedAt: '15 Nov 2026 • 1:33 AM IST',
+    updatedAt: '15 Nov 2026 • 1:33 AM IST',
     image: 'assets/holy-india-logo.png',
     gallery: [
       { url: 'assets/holy-india-logo.png', label: 'Holy India Master Logotype — Fluid Saffron Typography & Sacred Lotus Emblem', wide: true },
@@ -165,6 +171,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'VECTOR BRAND IDENTITY & GEOMETRIC EXPLORATION',
     category: 'Brand Identity & Logo Design',
     software: ['ai'],
+    uploadedAt: '15 Nov 2026 • 1:37 AM IST',
+    updatedAt: '15 Nov 2026 • 1:37 AM IST',
     image: 'assets/pixel-pulse-gradient-logo.png',
     gallery: [
       { url: 'assets/pixel-pulse-gradient-logo.png', label: 'Concept 01: Fluid Kinetic Wave "P" — Electric Cyan to Magenta Gradients for Digital Tech & Media', wide: true },
@@ -189,6 +197,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'LOGO DESIGN & PACKAGING COVER',
     category: 'Brand Identity & Product Packaging',
     software: ['ai', 'ps'],
+    uploadedAt: '14 Nov 2026 • 6:54 PM IST',
+    updatedAt: '14 Nov 2026 • 6:54 PM IST',
     image: 'assets/trivana-cover-teal-back.jpg',
     gallery: [
       { url: 'assets/trivana-cover-teal-back.jpg', label: 'Model A (Teal) — Brand Logo & Back Cover' },
@@ -217,6 +227,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'MULTI-PRODUCT PACKAGING & BRAND IDENTITY',
     category: 'Brand Packaging & Commercial Suite',
     software: ['ai', 'ps', 'genai'],
+    uploadedAt: '14 Nov 2026 • 6:54 PM IST',
+    updatedAt: '14 Nov 2026 • 6:54 PM IST',
     image: 'assets/fineup-labels.jpg',
     gallery: [
       { url: 'assets/fineup-labels.jpg', label: 'Complete 5-Flavor Bottle Label Master Collection', wide: true },
@@ -242,6 +254,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'EDITORIAL FASHION POSTER & AI STOREFRONT MOCKUP',
     category: 'Commercial Poster & Fashion Advertising',
     software: ['ai', 'genai'],
+    uploadedAt: '15 Nov 2026 • 1:51 AM IST',
+    updatedAt: '15 Nov 2026 • 1:51 AM IST',
     image: 'assets/kc-fashion-mockup.jpg',
     gallery: [
       { url: 'assets/kc-fashion-mockup.jpg', label: 'Boutique Storefront Street Mockup — Photorealistic Architectural Wall Presentation (Gen AI Mockup)' },
@@ -265,6 +279,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'EDITORIAL DATA VISUALIZATION & 3D VECTOR PROCESS MODELS',
     category: 'Infographic & Data Visualization',
     software: ['ai'],
+    uploadedAt: '15 Nov 2026 • 1:40 AM IST',
+    updatedAt: '15 Nov 2026 • 1:40 AM IST',
     image: 'assets/infographic-3d-ribbon.jpg',
     gallery: [
       { url: 'assets/infographic-3d-ribbon.jpg', label: 'Infographic 01: 3D Dimensional Process Ribbon — 4-Stage Methodology (Visuals, Purpose, Data, Design)', wide: true },
@@ -296,6 +312,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'PHOTOSHOP 16-BIT PSB COMPOSITE • ILLUSTRATOR & GEN AI STOCK',
     category: 'Social Media Advertising & Digital Composite',
     software: ['ps', 'ai', 'genai'],
+    uploadedAt: '10 Dec 2026 • 6:52 PM IST',
+    updatedAt: '10 Dec 2026 • 10:15 PM IST',
     image: 'assets/ai-course-ad-poster.jpg',
     gallery: [
       { url: 'assets/ai-course-ad-poster.jpg', label: 'Final Composite Ad — "Artificial Intelligence for Beginners" (1080x1080, 300 PPI)' },
@@ -321,6 +339,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'BEVERAGE KEY ART & PRODUCT POSTER',
     category: 'Commercial Advertising & Product Poster',
     software: ['ps'],
+    uploadedAt: '14 Nov 2026 • 6:54 PM IST',
+    updatedAt: '14 Nov 2026 • 6:54 PM IST',
     image: 'assets/cokezero-poster.jpg',
     gallery: [
       { url: 'assets/cokezero-poster.jpg', label: 'Commercial Print Poster — "The Pause That Refreshes" Coke Zero' }
@@ -341,6 +361,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'KEY ART & OUTDOOR ADVERTISING MOCKUP',
     category: 'Key Art & Theatrical Poster Design',
     software: ['ps'],
+    uploadedAt: '14 Nov 2026 • 6:54 PM IST',
+    updatedAt: '14 Nov 2026 • 6:54 PM IST',
     image: 'assets/spiderman-mockup.jpg',
     gallery: [
       { url: 'assets/spiderman-poster.jpg', label: 'Key Art Theatrical Poster — Double Exposure & Skyline Silhouette' },
@@ -362,6 +384,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'ANIME THEATRICAL KEY ART & CINEMA MOCKUP',
     category: 'Entertainment Key Art & Anime Poster',
     software: ['ps'],
+    uploadedAt: '14 Nov 2026 • 6:54 PM IST',
+    updatedAt: '14 Nov 2026 • 6:54 PM IST',
     image: 'assets/demonslayer-mockup.jpg',
     gallery: [
       { url: 'assets/demonslayer-poster.jpg', label: 'Theatrical Anime Poster — Flame Breathing & Dimensional Castle' },
@@ -383,6 +407,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'SPORTS EDITORIAL TRIBUTE & SUBWAY POSTER MOCKUP',
     category: 'Sports Editorial & Theatrical Poster',
     software: ['ps'],
+    uploadedAt: '14 Nov 2026 • 6:54 PM IST',
+    updatedAt: '14 Nov 2026 • 6:54 PM IST',
     image: 'assets/meninblue-mockup.jpg',
     gallery: [
       { url: 'assets/meninblue-poster.jpg', label: 'Sports Tribute Key Art — "Chak De India" Stadium Energy' },
@@ -404,6 +430,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'ENVIRONMENTAL COMPOSITING & PHOTO MANIPULATION',
     category: 'Digital Matte Painting & Concept Art',
     software: ['ps'],
+    uploadedAt: '14 Nov 2026 • 6:54 PM IST',
+    updatedAt: '14 Nov 2026 • 6:54 PM IST',
     image: 'assets/elephant-manipulation.jpg',
     gallery: [
       { url: 'assets/elephant-manipulation.jpg', label: 'Digital Matte Painting — Golden Hour Elephant Sanctuary in Mist' }
@@ -424,6 +452,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'COMMERCIAL SNEAKER AD & 3D SOCIAL MEDIA MOCKUP',
     category: 'Commercial Advertising & Social Media Mockup',
     software: ['ps'],
+    uploadedAt: '14 Nov 2026 • 6:54 PM IST',
+    updatedAt: '30 Nov 2026 • 1:58 AM IST',
     image: 'assets/campus-mockup.jpg',
     gallery: [
       { url: 'assets/campus-poster.jpg', label: 'E-Commerce Sneaker Ad — "Prebook Now" Launch Campaign' },
@@ -445,6 +475,8 @@ const PROJECTS_CONFIG = [
     subtitle: 'WELLNESS EVENT POSTER & BOTANICAL DESIGN',
     category: 'Event Poster & Editorial Print Design',
     software: ['ps'],
+    uploadedAt: '14 Nov 2026 • 6:54 PM IST',
+    updatedAt: '14 Nov 2026 • 6:54 PM IST',
     image: 'assets/yoga-poster.jpg',
     gallery: [
       { url: 'assets/yoga-poster.jpg', label: 'Event Poster — Circular Vignette, Botanical Silhouette & Serif Typography' }
@@ -467,6 +499,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initParallax();
   initSoftwareFiltering();
+  initProjectTimestamps();
 
   initProjectModal();
   initArtworkLightbox();
@@ -687,6 +720,35 @@ function updateFilterCounts() {
   if (countGenAi) countGenAi.textContent = counts.genai;
 }
 
+// POPULATE PROJECT UPLOAD & UPDATE TIMESTAMPS
+function initProjectTimestamps() {
+  document.querySelectorAll('.project-card').forEach(card => {
+    const project = PROJECTS_CONFIG.find(p => p.id === Number(card.dataset.id));
+    if (!project || card.querySelector('.project-timestamp-row')) return;
+
+    const uploaded = project.uploadedAt || '';
+    const updated = project.updatedAt || '';
+    if (!uploaded && !updated) return;
+
+    const isUpdated = Boolean(updated && updated !== uploaded);
+    const row = document.createElement('div');
+    row.className = 'project-timestamp-row';
+    row.innerHTML = `
+      <span class="ts-item">
+        <span class="ts-dot"></span>
+        <span>Uploaded: ${uploaded || updated}</span>
+      </span>
+      ${isUpdated ? `
+        <span class="ts-item ts-item--updated">
+          <span class="ts-dot ts-dot--lime"></span>
+          <span>Updated: ${updated}</span>
+        </span>
+      ` : ''}
+    `;
+    card.appendChild(row);
+  });
+}
+
 
 
 
@@ -761,6 +823,10 @@ function initProjectModal() {
           <span>${project.category}</span>
           <span>&bull;</span>
           <span>${project.spec}</span>
+          ${project.uploadedAt ? `
+            <span>&bull;</span>
+            <span class="modal-timestamp">Uploaded: ${project.uploadedAt}${project.updatedAt && project.updatedAt !== project.uploadedAt ? ' &bull; Updated: ' + project.updatedAt : ''}</span>
+          ` : ''}
         </div>
         <p class="modal-desc">${project.desc}</p>
         

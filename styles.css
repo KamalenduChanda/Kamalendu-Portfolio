@@ -4041,3 +4041,74 @@ body.has-custom-cursor.lightbox-open .custom-cursor {
   color: var(--muted);
 }
 
+/* Upload & Update Timestamp Indicators */
+.work-updated-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 5px 11px;
+  border-radius: 4px;
+  background: rgba(199, 255, 72, 0.08);
+  border: 1px solid rgba(199, 255, 72, 0.25);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.6px;
+  color: #cfe4d6;
+}
+
+.work-updated-bar .ts-dot--lime {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 8px rgba(199, 255, 72, 0.8);
+  flex-shrink: 0;
+}
+
+.project-timestamp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 2px 10px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.35px;
+  color: #849a8c;
+}
+
+.ts-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ts-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(157, 231, 178, 0.5);
+  flex-shrink: 0;
+}
+
+.ts-item--updated {
+  color: var(--lime);
+}
+
+.ts-dot--lime {
+  background: var(--lime);
+  box-shadow: 0 0 6px rgba(199, 255, 72, 0.7);
+}
+
+.modal-meta-row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.modal-timestamp {
+  color: #cfe4d6;
+}
+

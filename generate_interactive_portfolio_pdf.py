@@ -250,6 +250,15 @@ for p in projects:
     p_deliverables = p.get("deliverables", "")
     p_main_img = get_abs_url(p["image"])
     p_gallery = p.get("gallery", [])
+    p_uploaded = p.get("uploadedAt", "")
+    p_updated = p.get("updatedAt", "")
+    if p_updated and p_uploaded and p_updated != p_uploaded:
+        p_time_meta = f"Updated {p_updated}"
+    elif p_uploaded:
+        p_time_meta = f"Uploaded {p_uploaded}"
+    else:
+        p_time_meta = ""
+    p_id_pill_text = f"ID #{p_id:02d} &bull; {p_time_meta}" if p_time_meta else f"ID #{p_id:02d}"
     
     youtube_url = p.get("youtubeUrl")
     if not youtube_url and p.get("youtubeId"):
@@ -279,14 +288,14 @@ for p in projects:
     # MAIN CASE STUDY SLIDE
     main_slide_html = f"""
     <div class="pdf-page project-slide" id="proj-{p_id}">
-      {make_header(f"SELECTED WORK &bull; PROJECT {p_id:02d} OF 15", current_page_num)}
+      {make_header(f"SELECTED WORK &bull; PROJECT {p_id:02d} OF {len(projects)}", current_page_num)}
       
       <div class="page-body project-grid-layout">
         <!-- Left: Case Study & Specs -->
         <div class="project-info-pane">
           <div class="project-cat-row">
             <span class="project-cat-pill">{p_cat}</span>
-            <span class="project-id-pill">ID #{p_id:02d}</span>
+            <span class="project-id-pill">{p_id_pill_text}</span>
           </div>
 
           <h2 class="project-heading">{p_title}</h2>
