@@ -453,6 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initArtworkProtection();
   initMasterPdfExport();
+  initEmailCopy();
 
   // Advanced Interactive Animations
   initCustomCursor();
@@ -481,25 +482,51 @@ function initSocialLinks() {
   if (linkedinContact) linkedinContact.href = SOCIAL_LINKS.linkedin;
 }
 
-// NAVIGATION
+// NAVIGATION & FLOATING HEADER
 function initNavigation() {
-  const menuBtn = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.nav');
+  const header = document.getElementById('siteHeader');
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
 
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!open));
-      menuBtn.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
-      nav.classList.toggle('open', !open);
+  // Sticky blur on scroll
+  if (header) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }, { passive: true });
+  }
+
+  // Mobile menu toggle
+  if (mobileToggle && mobileDrawer) {
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileToggle.getAttribute('aria-expanded') === 'true';
+      mobileToggle.setAttribute('aria-expanded', String(!open));
+      mobileToggle.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+      mobileDrawer.classList.toggle('open', !open);
+      document.body.style.overflow = !open ? 'hidden' : '';
     });
 
-    nav.querySelectorAll('a, button').forEach(link => {
+    mobileDrawer.querySelectorAll('a, button').forEach(link => {
       link.addEventListener('click', () => {
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.setAttribute('aria-label', 'Open navigation');
-        nav.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.setAttribute('aria-label', 'Open navigation');
+        mobileDrawer.classList.remove('open');
+        document.body.style.overflow = '';
       });
+    });
+  }
+
+  // Legacy fallback support
+  const legacyMenuBtn = document.querySelector('.menu-toggle');
+  const legacyNav = document.querySelector('.nav');
+  if (legacyMenuBtn && legacyNav) {
+    legacyMenuBtn.addEventListener('click', () => {
+      const open = legacyMenuBtn.getAttribute('aria-expanded') === 'true';
+      legacyMenuBtn.setAttribute('aria-expanded', String(!open));
+      legacyNav.classList.toggle('open', !open);
     });
   }
 }
@@ -1405,7 +1432,7 @@ function initCustomCursor() {
     });
   }
 
-  attachHover('.project-card', 'cursor-card-hover', 'VIEW ↗');
+  attachHover('.project-card', 'cursor-hover', '');
   attachHover('#playReelBtn, .reel-poster', 'cursor-card-hover', 'PLAY ▶');
   attachHover('.button, .nav-cta, .filter-btn, .soft-pill, .social-icon-btn, .social-text-btn, .portfolio-link, .under-link', 'cursor-hover', '');
 }
@@ -2066,7 +2093,8 @@ function initMasterPdfExport() {
   const triggers = [
     document.getElementById('navMasterPdfBtn'),
     document.getElementById('openMasterPdfBtn'),
-    document.getElementById('footerMasterPdfBtn')
+    document.getElementById('footerMasterPdfBtn'),
+    document.getElementById('mobileMasterPdfBtn')
   ];
 
   function openPdfModal() {
@@ -2209,3 +2237,24 @@ function initMasterPdfExport() {
 }
 window.initMasterPdfExport = initMasterPdfExport;
 
+
+
+// 1-CLICK EMAIL COPY HELPER
+function initEmailCopy() {
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (!copyBtn) return;
+  copyBtn.addEventListener('click', () => {
+    const email = 'kamalenduwork70@gmail.com';
+    navigator.clipboard.writeText(email).then(() => {
+      const icon = document.getElementById('copyEmailIcon');
+      if (icon) icon.textContent = '✓ Copied!';
+      showSecurityToast('Email Copied', 'kamalenduwork70@gmail.com copied to clipboard.');
+      setTimeout(() => {
+        if (icon) icon.textContent = '📋 Copy';
+      }, 3000);
+    }).catch(() => {
+      showSecurityToast('Contact Email', 'kamalenduwork70@gmail.com');
+    });
+  });
+}
+window.initEmailCopy = initEmailCopy;

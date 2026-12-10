@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050a07">
+  <title>Local Asset Manager • Kamalendu Chanda Studio</title>
+
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.12.5",
+        "lottie-web": "https://esm.sh/lottie-web@5.12.2"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="nav-capsule">
+      <div class="nav-left">
+        <a href="index.html" class="nav-brand">
+          <span class="brand-monogram">K.</span>
+          <span class="brand-name">ASSET STUDIO</span>
+        </a>
+        <div class="nav-availability">
+          <span class="pulse-dot-green"></span>
+          <span>Live Ledger</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html#home" class="nav-link">← Portfolio Home</a>
+        <a href="index.html#studio-3d" class="nav-link">3D Stage</a>
+        <a href="index.html#work" class="nav-link">Works (15)</a>
+        <a href="docs/ASSET_LICENSES.md" class="nav-link" target="_blank">Licenses Doc</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-nav-pdf" data-open-pdf-modal>
+          <img src="public/assets/icons/lock.svg" alt="" class="icon-svg" style="width:13px;height:13px;filter:invert(86%) sepia(42%) saturate(900%) hue-rotate(24deg);">
+          <span>Master PDF</span>
+        </button>
+        <a href="index.html#contact" class="btn-nav-cta">Let's Talk ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top:110px;padding-bottom:80px;">
+    <div class="container">
+      <div id="assetManagerStandaloneRoot"></div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="pdfPasscodeModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog--narrow">
+      <button type="button" class="modal-close-btn" id="pdfModalCloseBtn" aria-label="Close">✕</button>
+      <div class="section-eyebrow">MASTER PORTFOLIO PDF</div>
+      <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:8px;">Unlock 30-Page Interactive PDF</h3>
+      <form id="pdfPasscodeForm">
+        <div class="passcode-input-wrap">
+          <input type="password" id="pdfPasscodeInput" class="passcode-field" maxlength="10" placeholder="••••••" required>
+        </div>
+        <div id="pdfErrorBox" class="alert-box alert-error">Incorrect passcode.</div>
+        <div id="pdfSuccessBox" class="alert-box alert-success">✓ Passcode Verified! Downloading...</div>
+        <button type="submit" class="btn btn-lime" style="width:100%;">Unlock &amp; Download Unwatermarked PDF</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="src/assetManagerEntry.js"></script>
+</body>
+</html>

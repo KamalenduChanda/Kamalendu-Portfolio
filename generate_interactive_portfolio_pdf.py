@@ -3,37 +3,31 @@ from playwright.sync_api import sync_playwright
 
 BASE_DIR = r"C:\Users\pc\Documents\Codex\2026-10-01\may-name-is-kamalendu-create-a\outputs\kamalendu-portfolio-alternate"
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
-SCRIPT_JS_PATH = os.path.join(BASE_DIR, "script.js")
+PROJECTS_JS_PATH = os.path.join(BASE_DIR, "src", "data", "projects.js")
 
 print("==================================================")
 print("INTERACTIVE MASTER PORTFOLIO PDF GENERATOR")
 print("==================================================")
 
-# 1. Parse PROJECTS_CONFIG, SOCIAL_LINKS, and YOUTUBE_CONFIG from script.js via Node
+# 1. Parse PROJECTS_CONFIG, SOCIAL_LINKS, and YOUTUBE_CONFIG directly from src/data/projects.js
 node_extractor = """
 const fs = require('fs');
 const vm = require('vm');
-const content = fs.readFileSync(process.argv[1], 'utf8');
+let content = fs.readFileSync(process.argv[1], 'utf8');
+content = content.replace(/export\\s+const\\s+/g, 'const ');
 
-const match = content.match(/const PROJECTS_CONFIG = (\\[[\\s\\S]*?\\]);\\s*\\/\\//);
-const projects = vm.runInNewContext('(' + match[1] + ')');
-
-const socialMatch = content.match(/const SOCIAL_LINKS = ({[\\s\\S]*?});/);
-const socials = vm.runInNewContext('(' + socialMatch[1] + ')');
-
-const ytMatch = content.match(/const YOUTUBE_CONFIG = ({[\\s\\S]*?});/);
-const ytConfig = vm.runInNewContext('(' + ytMatch[1] + ')');
-
-console.log(JSON.stringify({ projects, socials, ytConfig }));
+const ctx = {};
+vm.runInNewContext(content + '; this.__out = { projects: PROJECTS_CONFIG, socials: SOCIAL_LINKS, ytConfig: YOUTUBE_CONFIG };', ctx);
+console.log(JSON.stringify(ctx.__out));
 """
 
-res = subprocess.run(["node", "-e", node_extractor, SCRIPT_JS_PATH], capture_output=True, text=True, check=True)
+res = subprocess.run(["node", "-e", node_extractor, PROJECTS_JS_PATH], capture_output=True, text=True, check=True)
 config_data = json.loads(res.stdout)
 projects = config_data["projects"]
 socials = config_data["socials"]
 yt_config = config_data["ytConfig"]
 
-print(f"Loaded {len(projects)} projects from script.js.")
+print(f"Loaded {len(projects)} projects from src/data/projects.js.")
 print(f"Social Links: {list(socials.keys())}")
 
 def get_abs_url(rel_path):
@@ -171,8 +165,8 @@ cover_html = f"""
           <h3>KAMALENDU CHANDA</h3>
           <p>Founder &amp; Creative Director &bull; Verified Designer</p>
           <div class="portrait-stats">
-            <div><strong>15+</strong><span>Production Works</span></div>
-            <div><strong>4</strong><span>Adobe Creative Tools</span></div>
+            <div><strong>{len(projects)}+</strong><span>Production Works</span></div>
+            <div><strong>5</strong><span>Creative Tools &amp; AI</span></div>
             <div><strong>100%</strong><span>Vector &amp; 4K Motion</span></div>
           </div>
         </div>
@@ -992,9 +986,9 @@ body.watermarked .pdf-page::after {
 
 .toc-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 12px;
   flex: 1;
 }
 
