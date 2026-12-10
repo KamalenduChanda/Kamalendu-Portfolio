@@ -288,8 +288,33 @@ const PROJECTS_CONFIG = [
   // =========================================================================
 
   // =========================================================================
-  // DISCIPLINE 3: ADOBE PHOTOSHOP — KEY ART & POSTERS
+  // DISCIPLINE 3: ADOBE PHOTOSHOP — KEY ART & POSTERS (LATEST FIRST)
   // =========================================================================
+  {
+    id: 16,
+    title: 'Artificial Intelligence for Beginners — Social Media Course Ad',
+    subtitle: 'PHOTOSHOP 16-BIT PSB COMPOSITE • ILLUSTRATOR & GEN AI STOCK',
+    category: 'Social Media Advertising & Digital Composite',
+    software: ['ps', 'ai', 'genai'],
+    image: 'assets/ai-course-ad-poster.jpg',
+    gallery: [
+      { url: 'assets/ai-course-ad-poster.jpg', label: 'Final Composite Ad — "Artificial Intelligence for Beginners" (1080x1080, 300 PPI)' },
+      { url: 'assets/ai-course-girl-stock.png', label: 'AI Stock Asset: Isolated Girl in Purple Hoodie with Laptop (persion Smart Object)' },
+      { url: 'assets/ai-course-brush-strokes.png', label: 'Photoshop Brushwork Layer: Yellow & Violet Painted Headline Strokes' },
+      { url: 'assets/ai-course-icons-triad.png', label: 'Adobe Illustrator Component: Three-Icon Benefit Bar (Projects, Basics, Tools)' },
+      { url: 'assets/ai-course-lightbulb.png', label: 'Visual Eye-Guide Asset: Isolated Yellow Lightbulb Graphic' },
+      { url: 'assets/ai-course-fluted-glass.jpg', label: 'Atmospheric Overlay Texture: Vertical Fluted Glass (Soft Light Blend + Mask)' }
+    ],
+    spec: 'Photoshop 16-Bit .PSB (9 Nested Smart Objects) + Illustrator + Gen AI Stock • 300 DPI',
+    desc: 'Square social media course advertisement crafted in a modular Adobe Photoshop 16-bit Large Document (.psb) pipeline containing 9 nested Smart Objects. Combines Generative AI custom stock imagery (the purple-hoodie student character with laptop, yellow lightbulb, and vertical fluted-glass refraction overlay), Adobe Illustrator vector iconography and Enroll Now CTA pill, expressive brush lettering (Permanent Marker, MadArtist, Segoe Print) over painted yellow and violet strokes, and Soft Light atmospheric glass streaks.',
+    pipeline: [
+      'Generative AI Stock Synthesis: Generating and isolating custom illustrated stock assets (character in purple hoodie with glasses & laptop, glowing lightbulb, and fluted glass texture).',
+      'Adobe Illustrator: Designing crisp vector benefit icons (Practical Projects graph, AI Basics CPU chip, Real-World Tools gear), dividers, and Enroll Now CTA pill.',
+      'Adobe Photoshop (16-Bit PSB Compositing): Layering Soft Light masked fluted glass lighting over pastel radial color fills, painted brushstroke Smart Objects, and Permanent Marker / MadArtist / Inter typography.'
+    ],
+    deliverables: '16-Bit Master .PSB (9 Nested Smart Objects), 1080x1080 Social Ad Master, and Isolated Vector/Stock Asset Kit.'
+  },
+
   {
     id: 9,
     title: 'Coca-Cola: Coke Zero — Commercial Poster',
@@ -433,30 +458,6 @@ const PROJECTS_CONFIG = [
       'Photoshop: Editorial hierarchy layout for date, time, venue, and bulleted wellness benefits.'
     ],
     deliverables: 'Print-Ready Event Poster PSD (300 DPI), Digital Display Key Art, and Social Flyer Formats.'
-  },
-  {
-    id: 16,
-    title: 'Artificial Intelligence for Beginners — Social Media Course Ad',
-    subtitle: 'PHOTOSHOP 16-BIT PSB COMPOSITE • ILLUSTRATOR & GEN AI STOCK',
-    category: 'Social Media Advertising & Digital Composite',
-    software: ['ps', 'ai', 'genai'],
-    image: 'assets/ai-course-ad-poster.jpg',
-    gallery: [
-      { url: 'assets/ai-course-ad-poster.jpg', label: 'Final Composite Ad — "Artificial Intelligence for Beginners" (1080x1080, 300 PPI)' },
-      { url: 'assets/ai-course-girl-stock.png', label: 'AI Stock Asset: Isolated Girl in Purple Hoodie with Laptop (persion Smart Object)' },
-      { url: 'assets/ai-course-brush-strokes.png', label: 'Photoshop Brushwork Layer: Yellow & Violet Painted Headline Strokes' },
-      { url: 'assets/ai-course-icons-triad.png', label: 'Adobe Illustrator Component: Three-Icon Benefit Bar (Projects, Basics, Tools)' },
-      { url: 'assets/ai-course-lightbulb.png', label: 'Visual Eye-Guide Asset: Isolated Yellow Lightbulb Graphic' },
-      { url: 'assets/ai-course-fluted-glass.jpg', label: 'Atmospheric Overlay Texture: Vertical Fluted Glass (Soft Light Blend + Mask)' }
-    ],
-    spec: 'Photoshop 16-Bit .PSB (9 Nested Smart Objects) + Illustrator + Gen AI Stock • 300 DPI',
-    desc: 'Square social media course advertisement crafted in a modular Adobe Photoshop 16-bit Large Document (.psb) pipeline containing 9 nested Smart Objects. Combines Generative AI custom stock imagery (the purple-hoodie student character with laptop, yellow lightbulb, and vertical fluted-glass refraction overlay), Adobe Illustrator vector iconography and Enroll Now CTA pill, expressive brush lettering (Permanent Marker, MadArtist, Segoe Print) over painted yellow and violet strokes, and Soft Light atmospheric glass streaks.',
-    pipeline: [
-      'Generative AI Stock Synthesis: Generating and isolating custom illustrated stock assets (character in purple hoodie with glasses & laptop, glowing lightbulb, and fluted glass texture).',
-      'Adobe Illustrator: Designing crisp vector benefit icons (Practical Projects graph, AI Basics CPU chip, Real-World Tools gear), dividers, and Enroll Now CTA pill.',
-      'Adobe Photoshop (16-Bit PSB Compositing): Layering Soft Light masked fluted glass lighting over pastel radial color fills, painted brushstroke Smart Objects, and Permanent Marker / MadArtist / Inter typography.'
-    ],
-    deliverables: '16-Bit Master .PSB (9 Nested Smart Objects), 1080x1080 Social Ad Master, and Isolated Vector/Stock Asset Kit.'
   }
 ];
 
