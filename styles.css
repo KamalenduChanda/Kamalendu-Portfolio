@@ -1280,6 +1280,7 @@ h2 em {
 .image-infographic { background-image: linear-gradient(0deg, rgba(6, 12, 10, 0.84) 0%, rgba(6, 12, 10, 0.15) 65%), url('assets/infographic-3d-ribbon.jpg'); background-size: cover; background-position: center; }
 .image-kc-fashion { background-image: linear-gradient(0deg, rgba(6, 12, 10, 0.84) 0%, rgba(6, 12, 10, 0.15) 65%), url('assets/kc-fashion-mockup.jpg'); background-size: cover; background-position: center; }
 .image-unimate-motion { background-color: #0b1410; background-image: radial-gradient(circle at 50% 45%, rgba(245, 210, 40, 0.18) 0%, transparent 65%), linear-gradient(0deg, rgba(6, 12, 10, 0.88) 0%, rgba(6, 12, 10, 0.15) 60%), url('assets/unimate-lemon-sachet.png'); background-size: contain; background-repeat: no-repeat; background-position: center; }
+.image-coffee-motion { background-color: #0f0906; background-image: radial-gradient(circle at 50% 45%, rgba(218, 165, 32, 0.24) 0%, transparent 65%), linear-gradient(0deg, rgba(6, 12, 10, 0.88) 0%, rgba(6, 12, 10, 0.18) 62%), url('assets/coffee-jar-hero.png'); background-size: contain; background-repeat: no-repeat; background-position: center; }
 
 .project-badges {
   position: absolute;

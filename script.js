@@ -79,6 +79,40 @@ const PROJECTS_CONFIG = [
   // DISCIPLINE 1: MOTION DESIGN & COMMERCIAL VIDEO ANIMATION (RECOMMENDED FIRST)
   // =========================================================================
   {
+    id: 17,
+    title: 'Coffee Commercial — Motion Graphic & VFX Reel',
+    subtitle: 'COMMERCIAL PRODUCT ANIMATION, AI ASSETS & STEAM VFX',
+    category: 'Motion Graphics & Commercial Video',
+    software: ['ae', 'ps', 'genai'],
+    uploadedAt: '18 Dec 2026 • 8:23 PM IST',
+    updatedAt: '18 Dec 2026 • 8:23 PM IST',
+    image: 'assets/coffee-jar-hero.png',
+    youtubeId: 'cAVwU6gOHX8',
+    youtubeUrl: 'https://youtu.be/cAVwU6gOHX8',
+    gallery: [
+      { url: 'assets/coffee-jar-hero.png', label: 'Hero Product Asset — Glass Coffee Jar with Gold Lid & Metallic "COFFEE" Label', wide: true },
+      { url: 'assets/coffee-gold-typography.png', label: '3D Metallic Gold "COFFEE" Typography with Roasted Bean Emblem' },
+      { url: 'assets/coffee-assets-sheet.png', label: 'Master Asset Composition Sheet — Top-Down Cup, Jar, Beans, Powder & Leaves', wide: true },
+      { url: 'assets/coffee-cup-side.png', label: 'Side-View Ceramic Coffee Cup & Saucer (Photoshop Cutout)' },
+      { url: 'assets/coffee-cup-top.png', label: 'Top-Down Ceramic Coffee Cup & Crema (Photoshop Cutout)' },
+      { url: 'assets/coffee-powder-beans.png', label: 'Ground Coffee Powder Mound & Roasted Beans Composite' },
+      { url: 'assets/coffee-beans-circle.jpg', label: 'Circular Roasted Coffee Beans Overhead Arrangement' },
+      { url: 'assets/coffee-bean-closeup.jpg', label: 'Single Roasted Coffee Bean Macro Texture (Dark Backdrop)' },
+      { url: 'assets/coffee-bean-white.jpg', label: 'Isolated Roasted Coffee Bean Asset' },
+      { url: 'assets/coffee-leaf.png', label: 'Isolated Green Coffee Leaf (Photoshop Cutout)' },
+      { url: 'assets/coffee-jar-matte.png', label: 'Glass Jar Silhouette Matte / Track Mask' },
+      { url: 'assets/coffee-bg-texture.jpg', label: 'Warm Roasted-Brown Textured Commercial Backdrop' }
+    ],
+    spec: 'After Effects, Photoshop & Generative AI • Steam Green-Screen VFX • Commercial Reel',
+    desc: 'Commercial coffee product motion reel by Kamalendu (KC_Din) combining Generative AI asset creation, Adobe Photoshop photo editing and cutouts, and Adobe After Effects animation. Features keyframed product choreography of the hero glass coffee jar, roasted beans, ground coffee mound, and ceramic cup, composited with green-screen steam VFX footage and 3D metallic gold typography.',
+    pipeline: [
+      'Generative AI: Generated bespoke commercial product assets including the glass coffee jar, 3D metallic gold "COFFEE" typography, ceramic cups, roasted beans, and coffee powder.',
+      'Adobe Photoshop: Precision photo editing, clean alpha cutouts, jar silhouette matte preparation, lighting adjustments, and warm roasted-brown backdrop texturing.',
+      'Adobe After Effects: Keyframe motion choreography, multi-layer 2.5D depth staging, green-screen steam VFX keying & compositing (coffee-steam-overlay.mp4), and final commercial render.'
+    ],
+    deliverables: 'Commercial Video Reel (YouTube), 12 Prepared Product & Texture Assets (PNG/JPG), and Steam VFX Overlay Footage (MP4).'
+  },
+  {
     id: 1,
     title: 'Unimate & Balance — 3D Product Motion Reel',
     subtitle: 'COMMERCIAL 3D PRODUCT ANIMATION & MOTION GRAPHICS',
@@ -2243,7 +2277,7 @@ function initMasterPdfExport() {
 
       showSecurityToast(
         'Passcode Verified • Creator Archive',
-        'Downloading unwatermarked 32-page Interactive Master Portfolio Lookbook PDF...'
+        'Downloading unwatermarked 34-page Interactive Master Portfolio Lookbook PDF...'
       );
 
       setTimeout(() => {

@@ -1001,9 +1001,9 @@ body.watermarked .pdf-page::after {
 
 .toc-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   grid-template-rows: repeat(4, 1fr);
-  gap: 12px;
+  gap: 10px;
   flex: 1;
 }
 
