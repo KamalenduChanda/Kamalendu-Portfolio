@@ -795,6 +795,7 @@ function initProjectModal() {
 
   if (!modal || !modalContent) return;
 
+  window.openProjectModalById = openProject;
   function openProject(projectId) {
     const project = PROJECTS_CONFIG.find(p => p.id === Number(projectId));
     if (!project) return;
@@ -811,7 +812,7 @@ function initProjectModal() {
       </span>`;
     }).join(' ');
 
-    const pipelineHtml = project.pipeline.map(step => `<li>${step}</li>`).join('');
+    const pipelineHtml = (project.pipeline || []).map(step => `<li>${step}</li>`).join('');
 
     let galleryHtml = '';
     if (project.gallery && project.gallery.length > 0) {
@@ -2489,6 +2490,10 @@ function initAdminStudio() {
     } else {
       grid.prepend(card);
     }
+
+    card.addEventListener('click', () => {
+      if (window.openProjectModalById) window.openProjectModalById(proj.id);
+    });
 
     const countAll = document.getElementById('countAll');
     if (countAll) countAll.textContent = String(PROJECTS_CONFIG.length);
