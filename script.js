@@ -2567,6 +2567,13 @@ function initAdminStudio() {
       btn.innerHTML = `<img src="${soft.icon}" alt="" style="width:14px;height:14px;object-fit:contain;"><span>${soft.name}</span><span class="count-badge">0</span>`;
       filterBar.appendChild(btn);
     }
+    const projSoftBox = document.getElementById('adminProjSoftwares');
+    if (projSoftBox && !projSoftBox.querySelector(`input[value="${soft.id}"]`)) {
+      const lbl = document.createElement('label');
+      lbl.className = 'cb-label';
+      lbl.innerHTML = `<input type="checkbox" value="${soft.id}"> ${soft.name}`;
+      projSoftBox.appendChild(lbl);
+    }
   }
 
   function openMediaDB() {
