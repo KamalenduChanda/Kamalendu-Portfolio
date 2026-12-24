@@ -2590,6 +2590,8 @@ function initAdminStudio() {
       const supportFiles = Array.from(document.getElementById('adminProjSupport').files || []);
       const descVal = document.getElementById('adminProjDesc').value.trim();
       const highlight = document.getElementById('adminProjHighlight').checked;
+      const selectedSofts = Array.from(document.querySelectorAll('#adminProjSoftwares input[type="checkbox"]:checked')).map(cb => cb.value);
+      const softwareList = selectedSofts.length ? selectedSofts : ['ae'];
 
       const ytId = extractYouTubeId(linkVal);
       let mainImg = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'assets/distant-valley.png';
@@ -2612,7 +2614,7 @@ function initAdminStudio() {
         title: autoTitle,
         subtitle: ytId ? 'VIDEO / MOTION SHOWCASE' : 'CREATIVE PROJECT',
         category: 'Motion Graphics & Visuals',
-        software: ['ae', 'ps'],
+        software: softwareList,
         uploadedAt: nowStr,
         updatedAt: nowStr,
         image: mainImg,
