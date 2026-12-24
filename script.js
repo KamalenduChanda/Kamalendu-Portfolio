@@ -2569,17 +2569,62 @@ function initAdminStudio() {
     }
   }
 
-  // Restore saved custom projects & softwares on load
-  try {
-    const savedProjs = JSON.parse(localStorage.getItem('kc_custom_projects') || '[]');
-    savedProjs.forEach(p => {
-      if (!PROJECTS_CONFIG.some(x => x.id === p.id)) PROJECTS_CONFIG.unshift(p);
-      injectProjectCard(p, p.highlighted !== false);
+  function openMediaDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('kc_portfolio_db', 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains('projects')) {
+          req.result.createObjectStore('projects', { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
     });
-    applyHighlights();
-    const savedSofts = JSON.parse(localStorage.getItem('kc_custom_softwares') || '[]');
-    savedSofts.forEach(injectSoftwareCard);
-  } catch (e) { console.warn('Admin restore:', e); }
+  }
+
+  async function saveProjectToDB(proj) {
+    try {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('projects', 'readwrite');
+        tx.objectStore('projects').put(proj);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (e) {
+      console.warn('IndexedDB save fallback:', e);
+    }
+  }
+
+  async function loadProjectsFromDB() {
+    try {
+      const db = await openMediaDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction('projects', 'readonly');
+        const req = tx.objectStore('projects').getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  // Restore saved custom projects & softwares on load
+  (async () => {
+    try {
+      const dbProjs = await loadProjectsFromDB();
+      const lsProjs = JSON.parse(localStorage.getItem('kc_custom_projects') || '[]');
+      const allSaved = [...dbProjs, ...lsProjs.filter(lp => !dbProjs.some(dp => dp.id === lp.id))];
+      allSaved.forEach(p => {
+        if (!PROJECTS_CONFIG.some(x => x.id === p.id)) PROJECTS_CONFIG.unshift(p);
+        injectProjectCard(p, p.highlighted !== false);
+      });
+      applyHighlights();
+      const savedSofts = JSON.parse(localStorage.getItem('kc_custom_softwares') || '[]');
+      savedSofts.forEach(injectSoftwareCard);
+    } catch (e) { console.warn('Admin restore:', e); }
+  })();
 
   if (projForm) {
     projForm.addEventListener('submit', async (e) => {
@@ -2593,46 +2638,85 @@ function initAdminStudio() {
       const selectedSofts = Array.from(document.querySelectorAll('#adminProjSoftwares input[type="checkbox"]:checked')).map(cb => cb.value);
       const softwareList = selectedSofts.length ? selectedSofts : ['ae'];
 
+      const progWrap = document.getElementById('adminUploadProgressWrap');
+      const progBar = document.getElementById('adminUploadBar');
+      const progPct = document.getElementById('adminUploadPct');
+      const progStatus = document.getElementById('adminUploadStatus');
+      const submitBtn = document.getElementById('adminProjSubmitBtn');
+
+      function setProgress(pct, text) {
+        if (progWrap) progWrap.style.display = 'flex';
+        if (progBar) progBar.style.width = `${pct}%`;
+        if (progPct) progPct.textContent = `${pct}%`;
+        if (progStatus && text) progStatus.textContent = text;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      setProgress(15, 'Preparing project assets...');
+
       const ytId = extractYouTubeId(linkVal);
       let mainImg = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'assets/distant-valley.png';
-      if (mediaFile && mediaFile.type.startsWith('image/')) {
-        mainImg = await fileToDataUrl(mediaFile);
+      let localVideoUrl = '';
+
+      if (mediaFile) {
+        setProgress(35, `Reading ${mediaFile.name}...`);
+        const dataUrl = await fileToDataUrl(mediaFile);
+        if (mediaFile.type.startsWith('video/')) {
+          localVideoUrl = dataUrl;
+        } else {
+          mainImg = dataUrl;
+        }
       }
 
       const gallery = [{ url: mainImg, label: titleVal || 'Main Project Visual', wide: true }];
-      for (const sf of supportFiles) {
+      for (let i = 0; i < supportFiles.length; i++) {
+        const sf = supportFiles[i];
+        const pct = 45 + Math.round(((i + 1) / supportFiles.length) * 30);
+        setProgress(pct, `Processing supporting file ${i + 1}/${supportFiles.length}...`);
         if (sf.type.startsWith('image/')) {
           gallery.push({ url: await fileToDataUrl(sf), label: sf.name });
         }
       }
 
+      setProgress(85, 'Saving & deploying to live portfolio...');
       const autoTitle = titleVal || (mediaFile ? mediaFile.name.replace(/\.[^.]+$/, '') : (ytId ? `Motion Reel • ${ytId}` : `Portfolio Project • ${new Date().toLocaleDateString()}`));
       const autoDesc = descVal || `${autoTitle} — added directly via Kamalendu's Creator Studio.`;
       const nowStr = formatNowIST();
       const newProj = {
         id: Date.now(),
         title: autoTitle,
-        subtitle: ytId ? 'VIDEO / MOTION SHOWCASE' : 'CREATIVE PROJECT',
+        subtitle: (ytId || localVideoUrl) ? 'VIDEO / MOTION SHOWCASE' : 'CREATIVE PROJECT',
         category: 'Motion Graphics & Visuals',
         software: softwareList,
         uploadedAt: nowStr,
         updatedAt: nowStr,
         image: mainImg,
         youtubeId: ytId || undefined,
-        youtubeUrl: linkVal || undefined,
+        youtubeUrl: linkVal || localVideoUrl || undefined,
+        localVideoUrl: localVideoUrl || undefined,
         gallery,
         desc: autoDesc,
         highlighted: highlight
       };
 
       PROJECTS_CONFIG.unshift(newProj);
-      const saved = JSON.parse(localStorage.getItem('kc_custom_projects') || '[]');
-      saved.unshift(newProj);
-      localStorage.setItem('kc_custom_projects', JSON.stringify(saved));
+      await saveProjectToDB(newProj);
+      try {
+        const saved = JSON.parse(localStorage.getItem('kc_custom_projects') || '[]');
+        saved.unshift({ ...newProj, image: newProj.image.length < 150000 ? newProj.image : 'assets/distant-valley.png', gallery: [] });
+        localStorage.setItem('kc_custom_projects', JSON.stringify(saved.slice(0, 10)));
+      } catch (err) { /* IndexedDB already persisted full media */ }
+
       injectProjectCard(newProj, highlight);
-      projForm.reset();
-      closeStudio();
-      showSecurityToast('Project Published!', `"${autoTitle}" is now live on your portfolio.`);
+      setProgress(100, 'Deployed to live view! 100%');
+
+      setTimeout(() => {
+        projForm.reset();
+        if (progWrap) progWrap.style.display = 'none';
+        if (submitBtn) submitBtn.disabled = false;
+        closeStudio();
+        showSecurityToast('Project Deployed!', `"${autoTitle}" is now live on your portfolio.`);
+      }, 650);
     });
   }
 
