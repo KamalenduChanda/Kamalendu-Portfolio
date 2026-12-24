@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css?v=12.0">
+  <link rel="stylesheet" href="styles.css?v=13.0">
 </head>
 <body>
   <!-- Ambient Grain Overlay -->
@@ -1328,6 +1328,82 @@
     </div>
   </div>
 
+  <!-- SECRET ADMIN STUDIO MODAL (4-Click Avatar Trigger, Password: 113125) -->
+  <div class="pdf-export-modal" id="adminStudioModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="pdf-export-backdrop" id="adminStudioBackdrop"></div>
+    <div class="pdf-export-dialog" style="max-width: 680px; max-height: 90vh; overflow-y: auto;">
+      <button type="button" class="pdf-export-close" id="adminStudioClose" aria-label="Close">&times;</button>
+      <div class="pdf-export-header" style="margin-bottom: 16px;">
+        <span class="pdf-export-kicker">CREATOR STUDIO &bull; ADMIN</span>
+        <h3 id="adminStudioTitle">Portfolio Uploader &amp; Manager</h3>
+        <p id="adminStudioSub">Add projects directly, highlight any project on top, or add new software skills.</p>
+      </div>
+
+      <!-- Password Gate -->
+      <div id="adminPassGate" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-group">
+          <label for="adminPassInput">ENTER CREATOR PASSCODE</label>
+          <input type="password" id="adminPassInput" placeholder="Enter passcode..." autocomplete="off">
+        </div>
+        <div id="adminPassError" style="color: #ff6b6b; font-size: 12px; display: none;">Incorrect passcode. Try again.</div>
+        <button type="button" class="button button-lime w-100" id="adminPassSubmit">Unlock Studio →</button>
+      </div>
+
+      <!-- Unlocked Studio Tabs -->
+      <div id="adminStudioBody" style="display: none;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;">
+          <button type="button" class="filter-btn active admin-tab-btn" data-tab="upload">➕ Add Project</button>
+          <button type="button" class="filter-btn admin-tab-btn" data-tab="highlight">★ Highlight on Top</button>
+          <button type="button" class="filter-btn admin-tab-btn" data-tab="software">🧩 Add Software</button>
+        </div>
+
+        <!-- TAB 1: ADD PROJECT -->
+        <form id="adminProjectForm" class="quick-inquiry" style="display: flex;">
+          <div class="form-group">
+            <label for="adminProjLink">1. YOUTUBE / VIDEO LINK (OR UPLOAD PHOTO/VIDEO BELOW)</label>
+            <input type="url" id="adminProjLink" placeholder="https://youtu.be/... or video URL">
+          </div>
+          <div class="form-group">
+            <label for="adminProjMedia">OR UPLOAD DIRECT PHOTO / VIDEO</label>
+            <input type="file" id="adminProjMedia" accept="image/*,video/*">
+          </div>
+          <div class="form-group">
+            <label for="adminProjTitle">2. TITLE (OPTIONAL — AUTO-GENERATES IF EMPTY)</label>
+            <input type="text" id="adminProjTitle" placeholder="Leave blank to auto-generate title">
+          </div>
+          <div class="form-group">
+            <label for="adminProjSupport">3. SUPPORTING FILES USED (OPTIONAL — MULTIPLE)</label>
+            <input type="file" id="adminProjSupport" accept="image/*,video/*" multiple>
+          </div>
+          <div class="form-group">
+            <label for="adminProjDesc">4. DESCRIPTION (OPTIONAL)</label>
+            <textarea id="adminProjDesc" rows="3" placeholder="Leave blank to auto-generate description"></textarea>
+          </div>
+          <label class="cb-label" style="margin-top: 4px;">
+            <input type="checkbox" id="adminProjHighlight" checked> ★ Highlight this project on top
+          </label>
+          <button type="submit" class="button button-lime w-100">Publish Project to Live View →</button>
+        </form>
+
+        <!-- TAB 2: HIGHLIGHT PROJECTS -->
+        <div id="adminHighlightTab" style="display: none; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto;"></div>
+
+        <!-- TAB 3: ADD SOFTWARE -->
+        <form id="adminSoftwareForm" class="quick-inquiry" style="display: none;">
+          <div class="form-group">
+            <label for="adminSoftPng">1. SOFTWARE ICON (PNG)</label>
+            <input type="file" id="adminSoftPng" accept="image/png,image/*" required>
+          </div>
+          <div class="form-group">
+            <label for="adminSoftName">2. SOFTWARE NAME</label>
+            <input type="text" id="adminSoftName" placeholder="e.g. Blender, DaVinci Resolve, Figma" required>
+          </div>
+          <button type="submit" class="button button-lime w-100">Add Software Card →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- MASTER 100% ARTWORK LIGHTBOX / FULL-VIEW ZOOM VIEWER -->
   <div class="artwork-lightbox" id="artworkLightbox" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="artwork-lightbox-backdrop" id="lightboxBackdrop"></div>
@@ -1386,6 +1462,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=13.0"></script>
+  <script src="script.js?v=14.0"></script>
 </body>
 </html>

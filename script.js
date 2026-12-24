@@ -545,6 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initArtworkProtection();
   initMasterPdfExport();
+  initAdminStudio();
 
   // Advanced Interactive Animations
   initCustomCursor();
@@ -1876,7 +1877,7 @@ function initContactForm() {
 
       const data = await response.json().catch(() => ({}));
 
-      if (response.ok || data.success === 'true' || data.success === true) {
+      if (response.ok && data.success !== 'false' && data.success !== false) {
         if (statusEl) {
           statusEl.innerHTML = `
             <div class="status-msg success">
@@ -1897,18 +1898,26 @@ function initContactForm() {
       }
     } catch (err) {
       console.warn('FormSubmit AJAX fallback:', err);
+      const subject = encodeURIComponent(`New Project Inquiry from ${name} [Kamalendu Portfolio]`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nServices: ${servicesText}\n\nMessage:\n${message || '(No additional details provided)'}`);
+      const mailtoUrl = `mailto:kamalenduwork70@gmail.com?subject=${subject}&body=${body}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=kamalenduwork70@gmail.com&su=${subject}&body=${body}`;
       if (statusEl) {
         statusEl.innerHTML = `
           <div class="status-msg success">
-            <span class="status-icon">✓</span>
+            <span class="status-icon">✉</span>
             <div>
-              <strong>Message Prepared & Dispatched</strong>
-              <p>Your message was routed to <code>kamalenduwork70@gmail.com</code>. You can also write directly anytime to <a href="mailto:kamalenduwork70@gmail.com?subject=Project%20Inquiry%20from%20${encodeURIComponent(name)}">kamalenduwork70@gmail.com</a>.</p>
+              <strong>Ready to Send via Email App</strong>
+              <p>Click below to open your email client or Gmail with your message pre-filled:</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <a href="${mailtoUrl}" class="button button-lime button-sm" style="text-decoration:none;">Open Email App ↗</a>
+                <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="button button-glass button-sm" style="text-decoration:none;">Open Gmail ↗</a>
+                <button type="button" class="button button-glass button-sm" onclick="navigator.clipboard && navigator.clipboard.writeText('kamalenduwork70@gmail.com'); this.textContent='✓ Copied!';">Copy Email</button>
+              </div>
             </div>
           </div>
         `;
       }
-      form.reset();
     } finally {
       setTimeout(() => {
         if (submitBtn) {
@@ -2333,4 +2342,320 @@ function initMasterPdfExport() {
   }
 }
 window.initMasterPdfExport = initMasterPdfExport;
+
+// ==========================================================================
+// 7. CREATOR ADMIN STUDIO (4-CLICK AVATAR TRIGGER • PASSCODE: 113125)
+// ==========================================================================
+function initAdminStudio() {
+  const avatarWrap = document.querySelector('.portrait-wrap');
+  const modal = document.getElementById('adminStudioModal');
+  if (!modal) return;
+
+  const backdrop = document.getElementById('adminStudioBackdrop');
+  const closeBtn = document.getElementById('adminStudioClose');
+  const passGate = document.getElementById('adminPassGate');
+  const passInput = document.getElementById('adminPassInput');
+  const passError = document.getElementById('adminPassError');
+  const passSubmit = document.getElementById('adminPassSubmit');
+  const studioBody = document.getElementById('adminStudioBody');
+  const projForm = document.getElementById('adminProjectForm');
+  const highlightTab = document.getElementById('adminHighlightTab');
+  const softForm = document.getElementById('adminSoftwareForm');
+
+  let clickCount = 0;
+  let clickTimer = null;
+
+  function openStudio() {
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (sessionStorage.getItem('kc_admin_unlocked') === '1') {
+      passGate.style.display = 'none';
+      studioBody.style.display = 'block';
+      renderHighlightList();
+    } else {
+      passGate.style.display = 'flex';
+      studioBody.style.display = 'none';
+      if (passInput) { passInput.value = ''; passInput.focus(); }
+    }
+  }
+
+  function closeStudio() {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (avatarWrap) {
+    avatarWrap.addEventListener('click', () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      if (clickCount >= 4) {
+        clickCount = 0;
+        openStudio();
+      } else {
+        clickTimer = setTimeout(() => { clickCount = 0; }, 2200);
+      }
+    });
+  }
+
+  if (backdrop) backdrop.addEventListener('click', closeStudio);
+  if (closeBtn) closeBtn.addEventListener('click', closeStudio);
+
+  function checkPass() {
+    if (passInput && passInput.value.trim() === '113125') {
+      sessionStorage.setItem('kc_admin_unlocked', '1');
+      if (passError) passError.style.display = 'none';
+      passGate.style.display = 'none';
+      studioBody.style.display = 'block';
+      renderHighlightList();
+    } else if (passError) {
+      passError.style.display = 'block';
+    }
+  }
+  if (passSubmit) passSubmit.addEventListener('click', checkPass);
+  if (passInput) passInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkPass(); } });
+
+  // Tabs
+  modal.querySelectorAll('.admin-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      modal.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      projForm.style.display = tab === 'upload' ? 'flex' : 'none';
+      highlightTab.style.display = tab === 'highlight' ? 'flex' : 'none';
+      softForm.style.display = tab === 'software' ? 'flex' : 'none';
+      if (tab === 'highlight') renderHighlightList();
+    });
+  });
+
+  function extractYouTubeId(url) {
+    if (!url) return '';
+    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : '';
+  }
+
+  function fileToDataUrl(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function formatNowIST() {
+    const d = new Date();
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ' • ' +
+      d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' IST';
+  }
+
+  function injectProjectCard(proj, toTop = true) {
+    const grid = document.getElementById('projectGrid');
+    if (!grid) return;
+    if (grid.querySelector(`.project-card[data-id="${proj.id}"]`)) return;
+
+    const card = document.createElement('article');
+    card.className = 'project-card' + (toTop ? ' project-wide is-highlighted' : '');
+    card.setAttribute('data-software', (proj.software || ['ae']).join(' '));
+    card.setAttribute('data-id', String(proj.id));
+
+    const bgStyle = proj.image ? `background-image: linear-gradient(0deg, rgba(6,12,10,0.88) 0%, rgba(6,12,10,0.2) 65%), url('${proj.image}'); background-size: cover; background-position: center;` : '';
+    card.innerHTML = `
+      <div class="project-image" style="${bgStyle}">
+        <div class="project-badges">
+          <span class="badge badge-ae"><span class="badge-tag">★</span> ${toTop ? 'Highlighted' : 'Custom'}</span>
+        </div>
+        <span class="project-index">${proj.id} &bull; CUSTOM UPLOAD</span>
+        <button class="project-play-btn" aria-label="Open project details"><span>Watch Breakdown ↗</span></button>
+        <div class="project-title">
+          <small>${proj.subtitle || 'COMMERCIAL PROJECT'}</small>
+          <h3>${proj.title}</h3>
+        </div>
+      </div>
+      <div class="project-meta">
+        <span class="meta-desc">${proj.desc}</span>
+        <div class="meta-tags">
+          <span class="meta-tool">Custom Upload</span>
+          <span class="meta-year">${proj.uploadedAt || 'New'}</span>
+        </div>
+      </div>
+    `;
+
+    const firstDivider = grid.querySelector('.discipline-divider');
+    if (toTop && firstDivider && firstDivider.nextSibling) {
+      grid.insertBefore(card, firstDivider.nextSibling);
+    } else if (firstDivider) {
+      grid.insertBefore(card, firstDivider.nextSibling);
+    } else {
+      grid.prepend(card);
+    }
+
+    const countAll = document.getElementById('countAll');
+    if (countAll) countAll.textContent = String(PROJECTS_CONFIG.length);
+  }
+
+  function applyHighlights() {
+    const highlighted = JSON.parse(localStorage.getItem('kc_highlighted_ids') || '[]');
+    const grid = document.getElementById('projectGrid');
+    if (!grid || !highlighted.length) return;
+    const firstDivider = grid.querySelector('.discipline-divider');
+    highlighted.slice().reverse().forEach(id => {
+      const card = grid.querySelector(`.project-card[data-id="${id}"]`);
+      if (card && firstDivider) {
+        card.classList.add('is-highlighted');
+        grid.insertBefore(card, firstDivider.nextSibling);
+      }
+    });
+  }
+
+  function renderHighlightList() {
+    if (!highlightTab) return;
+    const highlighted = JSON.parse(localStorage.getItem('kc_highlighted_ids') || '[]');
+    highlightTab.innerHTML = '';
+    PROJECTS_CONFIG.forEach(p => {
+      const isHi = highlighted.includes(p.id);
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;background:rgba(255,255,255,0.03);';
+      row.innerHTML = `
+        <span style="font-size:12.5px;color:#fff;font-weight:600;">#${p.id} ${p.title}</span>
+        <button type="button" class="button ${isHi ? 'button-lime' : 'button-glass'} button-sm">${isHi ? '★ Highlighted' : 'Highlight on Top'}</button>
+      `;
+      row.querySelector('button').addEventListener('click', () => {
+        let list = JSON.parse(localStorage.getItem('kc_highlighted_ids') || '[]');
+        if (list.includes(p.id)) {
+          list = list.filter(x => x !== p.id);
+        } else {
+          list.unshift(p.id);
+        }
+        localStorage.setItem('kc_highlighted_ids', JSON.stringify(list));
+        applyHighlights();
+        renderHighlightList();
+      });
+      highlightTab.appendChild(row);
+    });
+  }
+
+  function injectSoftwareCard(soft) {
+    const grid = document.getElementById('softwareGrid');
+    const filterBar = document.getElementById('filterBar');
+    if (grid && !grid.querySelector(`[data-software="${soft.id}"]`)) {
+      const card = document.createElement('article');
+      card.className = 'soft-card';
+      card.setAttribute('data-software', soft.id);
+      card.innerHTML = `
+        <div class="soft-card-top">
+          <div class="soft-icon" style="background:rgba(199,255,72,0.12);border:1px solid rgba(199,255,72,0.35);padding:6px;">
+            <img src="${soft.icon}" alt="${soft.name}" style="width:100%;height:100%;object-fit:contain;">
+          </div>
+          <span class="soft-version">CUSTOM TOOL</span>
+        </div>
+        <h3 class="soft-title">${soft.name}</h3>
+        <p class="soft-desc">Custom creative software integrated into Kamalendu's production workflow.</p>
+        <div class="soft-skills-list"><span class="skill-tag">${soft.name}</span></div>
+        <div class="soft-card-footer">
+          <button class="filter-trigger" data-filter="${soft.id}">Filter ${soft.name} Projects <span>→</span></button>
+        </div>
+      `;
+      grid.appendChild(card);
+    }
+    if (filterBar && !filterBar.querySelector(`[data-filter="${soft.id}"]`)) {
+      const btn = document.createElement('button');
+      btn.className = 'filter-btn';
+      btn.setAttribute('data-filter', soft.id);
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', 'false');
+      btn.innerHTML = `<img src="${soft.icon}" alt="" style="width:14px;height:14px;object-fit:contain;"><span>${soft.name}</span><span class="count-badge">0</span>`;
+      filterBar.appendChild(btn);
+    }
+  }
+
+  // Restore saved custom projects & softwares on load
+  try {
+    const savedProjs = JSON.parse(localStorage.getItem('kc_custom_projects') || '[]');
+    savedProjs.forEach(p => {
+      if (!PROJECTS_CONFIG.some(x => x.id === p.id)) PROJECTS_CONFIG.unshift(p);
+      injectProjectCard(p, p.highlighted !== false);
+    });
+    applyHighlights();
+    const savedSofts = JSON.parse(localStorage.getItem('kc_custom_softwares') || '[]');
+    savedSofts.forEach(injectSoftwareCard);
+  } catch (e) { console.warn('Admin restore:', e); }
+
+  if (projForm) {
+    projForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const linkVal = document.getElementById('adminProjLink').value.trim();
+      const mediaFile = document.getElementById('adminProjMedia').files[0];
+      const titleVal = document.getElementById('adminProjTitle').value.trim();
+      const supportFiles = Array.from(document.getElementById('adminProjSupport').files || []);
+      const descVal = document.getElementById('adminProjDesc').value.trim();
+      const highlight = document.getElementById('adminProjHighlight').checked;
+
+      const ytId = extractYouTubeId(linkVal);
+      let mainImg = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'assets/distant-valley.png';
+      if (mediaFile && mediaFile.type.startsWith('image/')) {
+        mainImg = await fileToDataUrl(mediaFile);
+      }
+
+      const gallery = [{ url: mainImg, label: titleVal || 'Main Project Visual', wide: true }];
+      for (const sf of supportFiles) {
+        if (sf.type.startsWith('image/')) {
+          gallery.push({ url: await fileToDataUrl(sf), label: sf.name });
+        }
+      }
+
+      const autoTitle = titleVal || (mediaFile ? mediaFile.name.replace(/\.[^.]+$/, '') : (ytId ? `Motion Reel • ${ytId}` : `Portfolio Project • ${new Date().toLocaleDateString()}`));
+      const autoDesc = descVal || `${autoTitle} — added directly via Kamalendu's Creator Studio.`;
+      const nowStr = formatNowIST();
+      const newProj = {
+        id: Date.now(),
+        title: autoTitle,
+        subtitle: ytId ? 'VIDEO / MOTION SHOWCASE' : 'CREATIVE PROJECT',
+        category: 'Motion Graphics & Visuals',
+        software: ['ae', 'ps'],
+        uploadedAt: nowStr,
+        updatedAt: nowStr,
+        image: mainImg,
+        youtubeId: ytId || undefined,
+        youtubeUrl: linkVal || undefined,
+        gallery,
+        desc: autoDesc,
+        highlighted: highlight
+      };
+
+      PROJECTS_CONFIG.unshift(newProj);
+      const saved = JSON.parse(localStorage.getItem('kc_custom_projects') || '[]');
+      saved.unshift(newProj);
+      localStorage.setItem('kc_custom_projects', JSON.stringify(saved));
+      injectProjectCard(newProj, highlight);
+      projForm.reset();
+      closeStudio();
+      showSecurityToast('Project Published!', `"${autoTitle}" is now live on your portfolio.`);
+    });
+  }
+
+  if (softForm) {
+    softForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pngFile = document.getElementById('adminSoftPng').files[0];
+      const nameVal = document.getElementById('adminSoftName').value.trim();
+      if (!pngFile || !nameVal) return;
+
+      const iconUrl = await fileToDataUrl(pngFile);
+      const soft = {
+        id: 'custom-' + nameVal.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        name: nameVal,
+        icon: iconUrl
+      };
+      const saved = JSON.parse(localStorage.getItem('kc_custom_softwares') || '[]');
+      saved.push(soft);
+      localStorage.setItem('kc_custom_softwares', JSON.stringify(saved));
+      injectSoftwareCard(soft);
+      softForm.reset();
+      closeStudio();
+      showSecurityToast('Software Added!', `${nameVal} added to Skills & Software.`);
+    });
+  }
+}
+window.initAdminStudio = initAdminStudio;
 

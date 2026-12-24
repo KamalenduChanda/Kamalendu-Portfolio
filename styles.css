@@ -547,7 +547,8 @@ a {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
   animation: rise 1s 0.2s both, portraitFloat 6.5s ease-in-out infinite;
 }
 
@@ -1009,7 +1010,7 @@ h2 em {
 
 .software-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px;
 }
 
@@ -3055,6 +3056,15 @@ button[type="submit"]:disabled {
   body.has-custom-cursor a,
   body.has-custom-cursor button,
   body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text;
+  }
+
+  body.has-custom-cursor label,
+  body.has-custom-cursor .cb-label {
+    cursor: pointer;
+  }
   body.has-custom-cursor textarea,
   body.has-custom-cursor .project-card,
   body.has-custom-cursor .soft-card,
