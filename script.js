@@ -1709,8 +1709,21 @@ function initCard3DTilt() {
 
   const cards = document.querySelectorAll('.project-card, .soft-card');
 
-  cards.forEach(card => {
+  function bindCardEffects(card) {
+    if (!card || card.dataset.effectsBound === '1') return;
+    card.dataset.effectsBound = '1';
     let ticking = false;
+
+    card.addEventListener('mouseenter', () => {
+      document.body.classList.add('cursor-card-hover');
+      const text = document.getElementById('cursorText');
+      if (text) text.textContent = 'VIEW ↗';
+    });
+    card.addEventListener('mouseleave', () => {
+      document.body.classList.remove('cursor-card-hover');
+      const text = document.getElementById('cursorText');
+      if (text) text.textContent = '';
+    });
 
     card.addEventListener('pointermove', (e) => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1741,7 +1754,10 @@ function initCard3DTilt() {
       card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
       card.style.setProperty('--glare-opacity', '0');
     }, { passive: true });
-  });
+  }
+
+  window.bindCardEffects = bindCardEffects;
+  cards.forEach(bindCardEffects);
 }
 
 // 4. MAGNETIC BUTTONS & PILLS (Spring physics on hover)
@@ -2494,6 +2510,7 @@ function initAdminStudio() {
     card.addEventListener('click', () => {
       if (window.openProjectModalById) window.openProjectModalById(proj.id);
     });
+    if (window.bindCardEffects) window.bindCardEffects(card);
 
     const countAll = document.getElementById('countAll');
     if (countAll) countAll.textContent = String(PROJECTS_CONFIG.length);
@@ -2513,6 +2530,28 @@ function initAdminStudio() {
     });
   }
 
+  function verifyPassPrompt(actionLabel) {
+    const code = window.prompt(`Enter Creator Passcode (113125) to ${actionLabel}:`);
+    if (code === null) return false;
+    if (code.trim() !== '113125') {
+      showSecurityToast('Access Denied', 'Incorrect passcode.');
+      return false;
+    }
+    return true;
+  }
+
+  async function deleteProjectFromDB(id) {
+    try {
+      const db = await openMediaDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction('projects', 'readwrite');
+        tx.objectStore('projects').delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    } catch (e) {}
+  }
+
   function renderHighlightList() {
     if (!highlightTab) return;
     const highlighted = JSON.parse(localStorage.getItem('kc_highlighted_ids') || '[]');
@@ -2520,22 +2559,79 @@ function initAdminStudio() {
     PROJECTS_CONFIG.forEach(p => {
       const isHi = highlighted.includes(p.id);
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;background:rgba(255,255,255,0.03);';
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;background:rgba(255,255,255,0.03);';
       row.innerHTML = `
-        <span style="font-size:12.5px;color:#fff;font-weight:600;">#${p.id} ${p.title}</span>
-        <button type="button" class="button ${isHi ? 'button-lime' : 'button-glass'} button-sm">${isHi ? '★ Highlighted' : 'Highlight on Top'}</button>
+        <span style="font-size:12px;color:#fff;font-weight:600;flex:1;min-width:160px;">#${p.id} ${p.title}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="button ${isHi ? 'button-lime' : 'button-glass'} button-sm js-hi-btn">${isHi ? '★ Highlighted' : '★ Top'}</button>
+          <button type="button" class="button button-glass button-sm js-ren-btn">✏ Rename</button>
+          <button type="button" class="button button-glass button-sm js-reup-btn">↻ Re-upload</button>
+          <button type="button" class="button button-glass button-sm js-del-btn" style="color:#ff7b7b;border-color:rgba(255,107,107,0.35);">🗑 Remove</button>
+        </div>
       `;
-      row.querySelector('button').addEventListener('click', () => {
+
+      row.querySelector('.js-hi-btn').addEventListener('click', () => {
         let list = JSON.parse(localStorage.getItem('kc_highlighted_ids') || '[]');
-        if (list.includes(p.id)) {
-          list = list.filter(x => x !== p.id);
-        } else {
-          list.unshift(p.id);
-        }
+        if (list.includes(p.id)) list = list.filter(x => x !== p.id);
+        else list.unshift(p.id);
         localStorage.setItem('kc_highlighted_ids', JSON.stringify(list));
         applyHighlights();
         renderHighlightList();
       });
+
+      row.querySelector('.js-ren-btn').addEventListener('click', async () => {
+        if (!verifyPassPrompt('rename project')) return;
+        const newName = window.prompt('Enter new project title:', p.title);
+        if (!newName || !newName.trim()) return;
+        p.title = newName.trim();
+        const cardH3 = document.querySelector(`.project-card[data-id="${p.id}"] .project-title h3`);
+        if (cardH3) cardH3.textContent = p.title;
+        await saveProjectToDB(p);
+        renderHighlightList();
+        showSecurityToast('Renamed!', `Project updated to "${p.title}".`);
+      });
+
+      row.querySelector('.js-reup-btn').addEventListener('click', () => {
+        if (!verifyPassPrompt('re-upload file')) return;
+        const picker = document.createElement('input');
+        picker.type = 'file';
+        picker.accept = 'image/*,video/*';
+        picker.onchange = async () => {
+          const f = picker.files[0];
+          if (!f) return;
+          const dataUrl = await fileToDataUrl(f);
+          if (f.type.startsWith('video/')) {
+            p.localVideoUrl = dataUrl;
+            p.youtubeUrl = dataUrl;
+          } else {
+            p.image = dataUrl;
+            if (p.gallery && p.gallery.length) p.gallery[0].url = dataUrl;
+            else p.gallery = [{ url: dataUrl, label: p.title, wide: true }];
+            const imgDiv = document.querySelector(`.project-card[data-id="${p.id}"] .project-image`);
+            if (imgDiv) imgDiv.style.backgroundImage = `linear-gradient(0deg, rgba(6,12,10,0.88) 0%, rgba(6,12,10,0.2) 65%), url('${dataUrl}')`;
+          }
+          p.updatedAt = formatNowIST();
+          await saveProjectToDB(p);
+          showSecurityToast('Re-uploaded!', `Updated media for "${p.title}".`);
+        };
+        picker.click();
+      });
+
+      row.querySelector('.js-del-btn').addEventListener('click', async () => {
+        if (!verifyPassPrompt('remove project')) return;
+        const idx = PROJECTS_CONFIG.findIndex(x => x.id === p.id);
+        if (idx !== -1) PROJECTS_CONFIG.splice(idx, 1);
+        const card = document.querySelector(`.project-card[data-id="${p.id}"]`);
+        if (card) card.remove();
+        await deleteProjectFromDB(p.id);
+        const ls = JSON.parse(localStorage.getItem('kc_custom_projects') || '[]').filter(x => x.id !== p.id);
+        localStorage.setItem('kc_custom_projects', JSON.stringify(ls));
+        const countAll = document.getElementById('countAll');
+        if (countAll) countAll.textContent = String(PROJECTS_CONFIG.length);
+        renderHighlightList();
+        showSecurityToast('Removed!', `"${p.title}" removed from view.`);
+      });
+
       highlightTab.appendChild(row);
     });
   }
