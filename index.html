@@ -1393,6 +1393,10 @@
           <label class="cb-label" style="margin-top: 4px;">
             <input type="checkbox" id="adminProjHighlight" checked> ★ Highlight this project on top
           </label>
+          <div class="form-group" id="adminQuickTokenWrap">
+            <label for="adminQuickGhToken">AUTO-SYNC ALL DEVICES (OPTIONAL GITHUB TOKEN — <a href="https://github.com/settings/tokens/new?scopes=repo&description=Kamalendu-Portfolio" target="_blank" rel="noopener noreferrer" style="color:var(--lime);text-decoration:underline;">Get Token ↗</a>)</label>
+            <input type="password" id="adminQuickGhToken" placeholder="Paste ghp_... once to publish to all devices">
+          </div>
           <div id="adminUploadProgressWrap" style="display: none; flex-direction: column; gap: 6px; margin-top: 6px;">
             <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--lime);">
               <span id="adminUploadStatus">Preparing...</span>

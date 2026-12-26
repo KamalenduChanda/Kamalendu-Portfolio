@@ -2800,6 +2800,10 @@ function initAdminStudio() {
       const supportFiles = Array.from(document.getElementById('adminProjSupport').files || []);
       const descVal = document.getElementById('adminProjDesc').value.trim();
       const highlight = document.getElementById('adminProjHighlight').checked;
+      const quickTokenEl = document.getElementById('adminQuickGhToken');
+      if (quickTokenEl && quickTokenEl.value.trim()) {
+        localStorage.setItem('kc_gh_token', quickTokenEl.value.trim());
+      }
       const selectedSofts = Array.from(document.querySelectorAll('#adminProjSoftwares input[type="checkbox"]:checked')).map(cb => cb.value);
       const softwareList = selectedSofts.length ? selectedSofts : ['ae'];
 
@@ -2877,6 +2881,10 @@ function initAdminStudio() {
       } catch (err) { /* IndexedDB already persisted full media */ }
 
       injectProjectCard(newProj, highlight);
+      if (localStorage.getItem('kc_gh_token')) {
+        setProgress(92, 'Syncing to all devices (GitHub)...');
+        await syncToGitHub();
+      }
       setProgress(100, 'Deployed to live view! 100%');
 
       setTimeout(() => {
