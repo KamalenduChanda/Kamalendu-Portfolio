@@ -2846,6 +2846,9 @@ function initAdminStudio() {
       setProgress(85, 'Saving & deploying to live portfolio...');
       const autoTitle = titleVal || (mediaFile ? mediaFile.name.replace(/\.[^.]+$/, '') : (ytId ? `Motion Reel • ${ytId}` : `Portfolio Project • ${new Date().toLocaleDateString()}`));
       const autoDesc = descVal || `${autoTitle} — added directly via Kamalendu's Creator Studio.`;
+      const pipelineSteps = descVal
+        ? descVal.split(/\r?\n+/).map(s => s.trim()).filter(Boolean)
+        : [autoDesc];
       const nowStr = formatNowIST();
       const newProj = {
         id: Date.now(),
@@ -2861,6 +2864,7 @@ function initAdminStudio() {
         localVideoUrl: localVideoUrl || undefined,
         gallery,
         desc: autoDesc,
+        pipeline: pipelineSteps,
         highlighted: highlight
       };
 
