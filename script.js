@@ -2442,6 +2442,8 @@ function initAdminStudio() {
       projForm.style.display = tab === 'upload' ? 'flex' : 'none';
       highlightTab.style.display = tab === 'highlight' ? 'flex' : 'none';
       softForm.style.display = tab === 'software' ? 'flex' : 'none';
+      const syncTab = document.getElementById('adminSyncTab');
+      if (syncTab) syncTab.style.display = tab === 'sync' ? 'flex' : 'none';
       if (tab === 'highlight') renderHighlightList();
     });
   });
@@ -2718,12 +2720,67 @@ function initAdminStudio() {
     }
   }
 
-  // Restore saved custom projects & softwares on load
+  async function syncToGitHub(statusEl) {
+    const token = localStorage.getItem('kc_gh_token');
+    if (!token) return false;
+    try {
+      if (statusEl) statusEl.textContent = 'Syncing to GitHub...';
+      const dbProjs = await loadProjectsFromDB();
+      const apiUrl = 'https://api.github.com/repos/KamalenduChanda/Kamalendu-Portfolio/contents/custom-projects.json';
+      let sha = undefined;
+      const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta.sha;
+      }
+      const jsonStr = JSON.stringify(dbProjs, null, 2);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Sync custom-projects.json from Creator Studio', content: b64, sha })
+      });
+      if (putRes.ok) {
+        if (statusEl) statusEl.textContent = '✓ Synced! Live on all devices in ~45s.';
+        return true;
+      } else {
+        if (statusEl) statusEl.textContent = '⚠ Sync failed (check token).';
+      }
+    } catch (e) {
+      if (statusEl) statusEl.textContent = '⚠ Sync error.';
+    }
+    return false;
+  }
+
+  const ghTokenInput = document.getElementById('adminGhToken');
+  const saveSyncBtn = document.getElementById('adminSaveSyncBtn');
+  const syncStatusEl = document.getElementById('adminSyncStatus');
+  if (ghTokenInput && localStorage.getItem('kc_gh_token')) ghTokenInput.value = localStorage.getItem('kc_gh_token');
+  if (saveSyncBtn) {
+    saveSyncBtn.addEventListener('click', async () => {
+      if (ghTokenInput && ghTokenInput.value.trim()) {
+        localStorage.setItem('kc_gh_token', ghTokenInput.value.trim());
+      }
+      await syncToGitHub(syncStatusEl);
+    });
+  }
+
+  // Restore saved custom projects & softwares on load (remote custom-projects.json + local IndexedDB)
   (async () => {
     try {
+      let remoteProjs = [];
+      try {
+        const r = await fetch('custom-projects.json?v=' + Date.now());
+        if (r.ok) remoteProjs = await r.json();
+      } catch (e) {}
       const dbProjs = await loadProjectsFromDB();
       const lsProjs = JSON.parse(localStorage.getItem('kc_custom_projects') || '[]');
-      const allSaved = [...dbProjs, ...lsProjs.filter(lp => !dbProjs.some(dp => dp.id === lp.id))];
+      const seen = new Set();
+      const allSaved = [...dbProjs, ...remoteProjs, ...lsProjs].filter(p => {
+        if (!p || seen.has(p.id)) return false;
+        seen.add(p.id);
+        return true;
+      });
       allSaved.forEach(p => {
         if (!PROJECTS_CONFIG.some(x => x.id === p.id)) PROJECTS_CONFIG.unshift(p);
         injectProjectCard(p, p.highlighted !== false);

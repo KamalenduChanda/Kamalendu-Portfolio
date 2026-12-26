@@ -1355,6 +1355,7 @@
           <button type="button" class="filter-btn active admin-tab-btn" data-tab="upload">➕ Add Project</button>
           <button type="button" class="filter-btn admin-tab-btn" data-tab="highlight">★ Highlight on Top</button>
           <button type="button" class="filter-btn admin-tab-btn" data-tab="software">🧩 Add Software</button>
+          <button type="button" class="filter-btn admin-tab-btn" data-tab="sync">☁ Sync All Devices</button>
         </div>
 
         <!-- TAB 1: ADD PROJECT -->
@@ -1419,6 +1420,21 @@
           </div>
           <button type="submit" class="button button-lime w-100">Add Software Card →</button>
         </form>
+
+        <!-- TAB 4: SYNC TO ALL DEVICES (GITHUB) -->
+        <div id="adminSyncTab" style="display: none; flex-direction: column; gap: 12px;">
+          <p style="font-size: 12px; color: #b7c4bc; margin: 0;">
+            GitHub Pages is static, so browser uploads stay on this device until synced to your GitHub repo (<code>custom-projects.json</code>). Paste a GitHub Personal Access Token (with <code>repo</code> scope) once to auto-publish to all devices:
+          </p>
+          <div class="form-group">
+            <label for="adminGhToken">GITHUB PERSONAL ACCESS TOKEN (SAVED LOCALLY ONLY)</label>
+            <input type="password" id="adminGhToken" placeholder="ghp_... or github_pat_...">
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="button button-lime" id="adminSaveSyncBtn">☁ Save Token &amp; Sync Now →</button>
+            <span id="adminSyncStatus" style="font-size: 12px; color: var(--lime); align-self: center;"></span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
