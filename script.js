@@ -2722,32 +2722,55 @@ function initAdminStudio() {
 
   async function syncToGitHub(statusEl) {
     const token = localStorage.getItem('kc_gh_token');
-    if (!token) return false;
+    if (!token) {
+      if (statusEl) statusEl.textContent = '⚠ Missing token.';
+      return false;
+    }
     try {
       if (statusEl) statusEl.textContent = 'Syncing to GitHub...';
       const dbProjs = await loadProjectsFromDB();
+      // Keep payload lean for GitHub contents API (1MB limit): strip large base64 videos, keep images/links
+      const sanitized = dbProjs.map(p => {
+        const copy = { ...p };
+        if (copy.localVideoUrl && copy.localVideoUrl.length > 500000) delete copy.localVideoUrl;
+        return copy;
+      });
       const apiUrl = 'https://api.github.com/repos/KamalenduChanda/Kamalendu-Portfolio/contents/custom-projects.json';
       let sha = undefined;
-      const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+      const getRes = await fetch(apiUrl, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github.v3+json'
+        }
+      });
+      if (getRes.status === 401 || getRes.status === 403) {
+        if (statusEl) statusEl.textContent = '⚠ Invalid token or missing "repo" permission.';
+        return false;
+      }
       if (getRes.ok) {
         const meta = await getRes.json();
         sha = meta.sha;
       }
-      const jsonStr = JSON.stringify(dbProjs, null, 2);
+      const jsonStr = JSON.stringify(sanitized, null, 2);
       const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
       const putRes = await fetch(apiUrl, {
         method: 'PUT',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify({ message: 'Sync custom-projects.json from Creator Studio', content: b64, sha })
       });
       if (putRes.ok) {
         if (statusEl) statusEl.textContent = '✓ Synced! Live on all devices in ~45s.';
         return true;
       } else {
-        if (statusEl) statusEl.textContent = '⚠ Sync failed (check token).';
+        const errData = await putRes.json().catch(() => ({}));
+        if (statusEl) statusEl.textContent = `⚠ ${errData.message || 'Sync failed (check permissions)'}`;
       }
     } catch (e) {
-      if (statusEl) statusEl.textContent = '⚠ Sync error.';
+      if (statusEl) statusEl.textContent = `⚠ Sync error: ${e.message || e}`;
     }
     return false;
   }
