@@ -2441,6 +2441,8 @@ function initAdminStudio() {
       const tab = btn.dataset.tab;
       projForm.style.display = tab === 'upload' ? 'flex' : 'none';
       highlightTab.style.display = tab === 'highlight' ? 'flex' : 'none';
+      const editForm = document.getElementById('adminEditForm');
+      if (editForm) editForm.style.display = 'none';
       softForm.style.display = tab === 'software' ? 'flex' : 'none';
       const syncTab = document.getElementById('adminSyncTab');
       if (syncTab) syncTab.style.display = tab === 'sync' ? 'flex' : 'none';
@@ -2554,6 +2556,108 @@ function initAdminStudio() {
     } catch (e) {}
   }
 
+  const editForm = document.getElementById('adminEditForm');
+  const editBackBtn = document.getElementById('editProjBackBtn');
+  const editDeleteBtn = document.getElementById('editProjDeleteBtn');
+
+  function openEditPanel(p) {
+    if (!verifyPassPrompt('edit project')) return;
+    if (!editForm) return;
+    highlightTab.style.display = 'none';
+    editForm.style.display = 'flex';
+    document.getElementById('editProjId').value = p.id;
+    document.getElementById('editProjTitle').value = p.title || '';
+    document.getElementById('editProjLink').value = p.youtubeUrl || '';
+    document.getElementById('editProjDesc').value = p.desc || '';
+    document.getElementById('editProjThumb').value = '';
+    document.getElementById('editProjAddImgs').value = '';
+  }
+
+  if (editBackBtn) {
+    editBackBtn.addEventListener('click', () => {
+      if (editForm) editForm.style.display = 'none';
+      highlightTab.style.display = 'flex';
+      renderHighlightList();
+    });
+  }
+
+  if (editDeleteBtn) {
+    editDeleteBtn.addEventListener('click', async () => {
+      if (!verifyPassPrompt('delete project')) return;
+      const id = Number(document.getElementById('editProjId').value);
+      const idx = PROJECTS_CONFIG.findIndex(x => x.id === id);
+      const title = idx !== -1 ? PROJECTS_CONFIG[idx].title : 'Project';
+      if (idx !== -1) PROJECTS_CONFIG.splice(idx, 1);
+      const card = document.querySelector(`.project-card[data-id="${id}"]`);
+      if (card) card.remove();
+      await deleteProjectFromDB(id);
+      const ls = JSON.parse(localStorage.getItem('kc_custom_projects') || '[]').filter(x => x.id !== id);
+      localStorage.setItem('kc_custom_projects', JSON.stringify(ls));
+      const countAll = document.getElementById('countAll');
+      if (countAll) countAll.textContent = String(PROJECTS_CONFIG.length);
+      if (localStorage.getItem('kc_gh_token')) await syncToGitHub();
+      if (editForm) editForm.style.display = 'none';
+      highlightTab.style.display = 'flex';
+      renderHighlightList();
+      showSecurityToast('Deleted!', `"${title}" removed.`);
+    });
+  }
+
+  if (editForm) {
+    editForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = Number(document.getElementById('editProjId').value);
+      const p = PROJECTS_CONFIG.find(x => x.id === id);
+      if (!p) return;
+
+      p.title = document.getElementById('editProjTitle').value.trim() || p.title;
+      const linkVal = document.getElementById('editProjLink').value.trim();
+      if (linkVal) {
+        p.youtubeUrl = linkVal;
+        const ytId = extractYouTubeId(linkVal);
+        if (ytId) p.youtubeId = ytId;
+      }
+      const descVal = document.getElementById('editProjDesc').value.trim();
+      if (descVal) {
+        p.desc = descVal;
+        p.pipeline = descVal.split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
+      }
+
+      const thumbFile = document.getElementById('editProjThumb').files[0];
+      if (thumbFile) {
+        const dataUrl = await fileToDataUrl(thumbFile);
+        p.image = dataUrl;
+        if (p.gallery && p.gallery.length) p.gallery[0].url = dataUrl;
+        else p.gallery = [{ url: dataUrl, label: p.title, wide: true }];
+        const imgDiv = document.querySelector(`.project-card[data-id="${p.id}"] .project-image`);
+        if (imgDiv) imgDiv.style.backgroundImage = `linear-gradient(0deg, rgba(6,12,10,0.88) 0%, rgba(6,12,10,0.2) 65%), url('${dataUrl}')`;
+      }
+
+      const addImgs = Array.from(document.getElementById('editProjAddImgs').files || []);
+      if (addImgs.length) {
+        p.gallery = p.gallery || [];
+        for (const f of addImgs) {
+          if (f.type.startsWith('image/')) {
+            p.gallery.push({ url: await fileToDataUrl(f), label: f.name });
+          }
+        }
+      }
+
+      p.updatedAt = formatNowIST();
+      const cardH3 = document.querySelector(`.project-card[data-id="${p.id}"] .project-title h3`);
+      if (cardH3) cardH3.textContent = p.title;
+      const cardDesc = document.querySelector(`.project-card[data-id="${p.id}"] .meta-desc`);
+      if (cardDesc) cardDesc.textContent = p.desc;
+
+      await saveProjectToDB(p);
+      if (localStorage.getItem('kc_gh_token')) await syncToGitHub();
+      editForm.style.display = 'none';
+      highlightTab.style.display = 'flex';
+      renderHighlightList();
+      showSecurityToast('Saved!', `"${p.title}" updated.`);
+    });
+  }
+
   function renderHighlightList() {
     if (!highlightTab) return;
     const highlighted = JSON.parse(localStorage.getItem('kc_highlighted_ids') || '[]');
@@ -2566,9 +2670,8 @@ function initAdminStudio() {
         <span style="font-size:12px;color:#fff;font-weight:600;flex:1;min-width:160px;">#${p.id} ${p.title}</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="button ${isHi ? 'button-lime' : 'button-glass'} button-sm js-hi-btn">${isHi ? '★ Highlighted' : '★ Top'}</button>
-          <button type="button" class="button button-glass button-sm js-ren-btn">✏ Rename</button>
-          <button type="button" class="button button-glass button-sm js-reup-btn">↻ Re-upload</button>
-          <button type="button" class="button button-glass button-sm js-del-btn" style="color:#ff7b7b;border-color:rgba(255,107,107,0.35);">🗑 Remove</button>
+          <button type="button" class="button button-glass button-sm js-edit-btn">✏ Edit / Media</button>
+          <button type="button" class="button button-glass button-sm js-del-btn" style="color:#ff7b7b;border-color:rgba(255,107,107,0.35);">🗑</button>
         </div>
       `;
 
@@ -2581,43 +2684,7 @@ function initAdminStudio() {
         renderHighlightList();
       });
 
-      row.querySelector('.js-ren-btn').addEventListener('click', async () => {
-        if (!verifyPassPrompt('rename project')) return;
-        const newName = window.prompt('Enter new project title:', p.title);
-        if (!newName || !newName.trim()) return;
-        p.title = newName.trim();
-        const cardH3 = document.querySelector(`.project-card[data-id="${p.id}"] .project-title h3`);
-        if (cardH3) cardH3.textContent = p.title;
-        await saveProjectToDB(p);
-        renderHighlightList();
-        showSecurityToast('Renamed!', `Project updated to "${p.title}".`);
-      });
-
-      row.querySelector('.js-reup-btn').addEventListener('click', () => {
-        if (!verifyPassPrompt('re-upload file')) return;
-        const picker = document.createElement('input');
-        picker.type = 'file';
-        picker.accept = 'image/*,video/*';
-        picker.onchange = async () => {
-          const f = picker.files[0];
-          if (!f) return;
-          const dataUrl = await fileToDataUrl(f);
-          if (f.type.startsWith('video/')) {
-            p.localVideoUrl = dataUrl;
-            p.youtubeUrl = dataUrl;
-          } else {
-            p.image = dataUrl;
-            if (p.gallery && p.gallery.length) p.gallery[0].url = dataUrl;
-            else p.gallery = [{ url: dataUrl, label: p.title, wide: true }];
-            const imgDiv = document.querySelector(`.project-card[data-id="${p.id}"] .project-image`);
-            if (imgDiv) imgDiv.style.backgroundImage = `linear-gradient(0deg, rgba(6,12,10,0.88) 0%, rgba(6,12,10,0.2) 65%), url('${dataUrl}')`;
-          }
-          p.updatedAt = formatNowIST();
-          await saveProjectToDB(p);
-          showSecurityToast('Re-uploaded!', `Updated media for "${p.title}".`);
-        };
-        picker.click();
-      });
+      row.querySelector('.js-edit-btn').addEventListener('click', () => openEditPanel(p));
 
       row.querySelector('.js-del-btn').addEventListener('click', async () => {
         if (!verifyPassPrompt('remove project')) return;

@@ -1409,8 +1409,41 @@
           <button type="submit" class="button button-lime w-100" id="adminProjSubmitBtn">Publish Project to Live View →</button>
         </form>
 
-        <!-- TAB 2: HIGHLIGHT PROJECTS -->
+        <!-- TAB 2: HIGHLIGHT & MANAGE PROJECTS -->
         <div id="adminHighlightTab" style="display: none; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto;"></div>
+
+        <!-- EDIT EXISTING PROJECT PANEL (Passcode Protected) -->
+        <form id="adminEditForm" class="quick-inquiry" style="display: none;">
+          <input type="hidden" id="editProjId">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:var(--lime);font-size:13px;">✏ Edit Project</strong>
+            <button type="button" class="button button-glass button-sm" id="editProjBackBtn">← Back to List</button>
+          </div>
+          <div class="form-group">
+            <label for="editProjTitle">PROJECT TITLE</label>
+            <input type="text" id="editProjTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="editProjLink">YOUTUBE / VIDEO LINK</label>
+            <input type="url" id="editProjLink" placeholder="https://youtu.be/...">
+          </div>
+          <div class="form-group">
+            <label for="editProjThumb">HIGH-QUALITY THUMBNAIL (OPTIONAL — REPLACE COVER IMAGE)</label>
+            <input type="file" id="editProjThumb" accept="image/*">
+          </div>
+          <div class="form-group">
+            <label for="editProjAddImgs">ADD GALLERY / SUPPORTING IMAGES (OPTIONAL — MULTIPLE)</label>
+            <input type="file" id="editProjAddImgs" accept="image/*" multiple>
+          </div>
+          <div class="form-group">
+            <label for="editProjDesc">DESCRIPTION &amp; TECHNICAL WORKFLOW</label>
+            <textarea id="editProjDesc" rows="3"></textarea>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="button button-lime" style="flex:1;">💾 Save Changes →</button>
+            <button type="button" class="button button-glass" id="editProjDeleteBtn" style="color:#ff7b7b;border-color:rgba(255,107,107,0.35);">🗑 Delete Project</button>
+          </div>
+        </form>
 
         <!-- TAB 3: ADD SOFTWARE -->
         <form id="adminSoftwareForm" class="quick-inquiry" style="display: none;">
